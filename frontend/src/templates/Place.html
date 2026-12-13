@@ -1,0 +1,29 @@
+<div style="width:100%;height:100%;box-sizing:border-box;background:linear-gradient(180deg,#FFF8E4 0%,#FFFCF3 40%,#FFFFFF 80%);color:#111111;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 0;gap:16px;overflow-x:hidden;overflow-y:auto">
+<div style="display:flex;align-items:center;gap:12px;height:44px;flex:none">
+<a href="Main" aria-label="Quay lại" style="width:44px;height:44px;border-radius:22px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(17,17,17,.06)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<span style="flex:1;font-size:16px;color:#6B6B6B">Địa điểm</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;flex:none">
+<h1 style="margin:0;font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.5px">{{ name }}</h1>
+<span style="display:flex;align-items:center;gap:6px;font-size:15px;color:#6B6B6B"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>{{ addr }}</span>
+<p style="margin:4px 0 0;font-size:14px;line-height:20px;color:#6B6B6B">Điểm thuộc từng món, không phải điểm của quán.</p>
+</div>
+<div style="display:flex;gap:24px;flex:none">
+<div style="display:flex;flex-direction:column"><span style="font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{ count }}</span><span style="font-size: 13px; color: rgb(107, 107, 107)">Bài đăng</span></div>
+<div style="display:flex;flex-direction:column"><span style="font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:#5E9A12">{{ avg }}</span><span style="font-size:13px;color:#6B6B6B">Điểm trung bình</span></div>
+</div>
+<div style="display:flex;gap:8px;flex:none">
+<button type="button" onClick="{{ directions }}" data-nomap="{{ noMap }}" aria-disabled="{{ noMap }}" style="border:0;font-family:inherit;flex:1;height:48px;border-radius:24px;background:{{ mapBg }};color:{{ mapFg }};display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" aria-hidden="true"><path d="M7 22V13a5 5 0 015-5h4"></path><path d="M15 3l7 5-7 5z" fill="currentColor" stroke-width="1.5"></path></svg>Chỉ đường</button>
+<button aria-pressed="{{ saved }}" onClick="{{ toggleSave }}" style="flex:1;height:48px;border:0;border-radius:24px;background:#FFFFFF;color:{{ saveFg }};display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600;box-shadow:0 2px 10px rgba(17,17,17,.06)"><svg width="18" height="18" viewBox="0 0 24 24" fill="{{ saveFill }}" stroke="{{ saveStroke }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"></path></svg>{{ saveLabel }}</button>
+</div>
+<div style="display:flex;gap:8px;flex:none">
+<button aria-pressed="{{ s0 }}" onClick="{{ sort0 }}" style="height:44px;padding:0 18px;border:0;border-radius:22px;background:{{ b0 }};color:{{ f0 }};font-size:14px;font-weight:600">Mới nhất</button>
+<button aria-pressed="{{ s1 }}" onClick="{{ sort1 }}" style="height:44px;padding:0 18px;border:0;border-radius:22px;background:{{ b1 }};color:{{ f1 }};font-size:14px;font-weight:600">Điểm cao</button>
+</div>
+<p style="display:{{ emptyDisplay }};margin:16px 0;text-align:center;font-size:14px;color:#6B6B6B;flex:none">Chưa có bài SnapBite nào ở đây.</p>
+<div style="flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<sc-for list="{{ tiles }}" as="t" hint-placeholder-count="4">
+<a href="{{ t.href }}" style="position:relative;aspect-ratio:1;border-radius:22px;overflow:hidden;background:{{ t.bg }}"><span style="position:absolute;left:8px;top:8px;height:28px;padding:0 10px;border-radius:14px;background:{{ t.color }};color:#111;display:flex;align-items:center;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums">{{ t.score }}</span><span style="position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:12px;line-height:16px;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.who }}</span></a>
+</sc-for>
+</div>
+</div>

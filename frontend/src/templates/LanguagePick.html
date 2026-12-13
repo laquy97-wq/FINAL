@@ -1,0 +1,11 @@
+<div style="width:100%;height:100%;box-sizing:border-box;background:linear-gradient(180deg,#FFF1C2 0%,#FFFCF3 45%,#FFFFFF 85%);color:#111111;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 32px) 20px calc(env(safe-area-inset-bottom,0px) + 20px);gap:14px;overflow-x:hidden;overflow-y:auto">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;flex:none"><span style="width:64px;height:64px;border-radius:22px;background:#FFC83D;color:#111111;display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15 15 0 010 20 15 15 0 010-20z"></path></svg></span><h1 style="margin:4px 0 0;font-size:26px;line-height:32px;font-weight:700">Chọn ngôn ngữ và giao diện</h1></div>
+<div role="radiogroup" aria-label="Ngôn ngữ" style="display:flex;flex-direction:column;gap:8px;flex:none">
+<sc-for list="{{ langs }}" as="l"><button type="button" role="radio" aria-checked="{{ l.on }}" onClick="{{ l.pick }}" style="display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;border:2px solid {{ l.ring }};border-radius:18px;background:#FFFFFF;color:#111111;font:600 16px Inter,sans-serif;text-align:left"><span style="flex:1;min-width:0">{{ l.name }}</span><span style="color:#A87400;font-weight:700">{{ l.mark }}</span></button></sc-for>
+</div>
+<div role="group" aria-label="Giao diện" style="display:flex;background:#F3F0E4;border-radius:22px;padding:4px;gap:2px;flex:none">
+<sc-for list="{{ themes }}" as="t"><button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="flex:1;border:0;height:38px;border-radius:19px;padding:0 6px;font:600 14px Inter,sans-serif;background:{{ t.bg }};color:#111111">{{ t.name }}</button></sc-for>
+</div>
+<div style="flex:1;min-height:8px"></div>
+<button type="button" onClick="{{ next }}" style="height:56px;flex:none;border:0;border-radius:28px;background:#FFC83D;color:#111;font:600 17px Inter,sans-serif">Tiếp tục →</button>
+</div>

@@ -1,0 +1,15 @@
+<div style="width:100%;height:100%;box-sizing:border-box;background:linear-gradient(180deg,#FFF8E4 0%,#FFFCF3 40%,#FFFFFF 80%);color:#111111;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:120px 20px 32px;gap:16px;text-align:center;overflow-x:hidden;overflow-y:auto">
+<span style="width:96px;height:96px;border-radius:48px;background:#3DDC84;color:#111;display:flex;align-items:center;justify-content:center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+<h1 style="margin:8px 0 0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.4px">Đã đăng món của bạn</h1>
+<p style="margin:0;font-size:16px;line-height:24px;color:#6B6B6B">Bài sẽ hiện ngay ở Khám phá và trên hồ sơ của bạn.</p>
+<div style="box-sizing:border-box;width:100%;background:#FFFFFF;border-radius:24px;padding:8px 18px;margin-top:12px;display:flex;flex-direction:column;text-align:left;box-shadow:0 2px 10px rgba(17,17,17,.06)">
+<div style="display:flex;align-items:center;gap:12px;min-height:52px;font-size:15px"><span style="color:#1F9D55;display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span style="flex:1">Ảnh chụp món ăn</span><span style="color:#6B6B6B">{{ photos }}</span></div>
+<div style="display:flex;align-items:center;gap:12px;min-height:52px;font-size:15px;border-top:1px solid #EEE8D4"><span style="color:#A87400;display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span><span style="flex:1">Địa điểm</span><span style="color:#6B6B6B">{{ place }}</span></div>
+<div style="display:flex;align-items:center;gap:12px;min-height:52px;font-size:15px;border-top:1px solid #EEE8D4"><span style="width:20px;height:20px;border-radius:10px;background:{{ color }};color:#111;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ score }}</span><span style="flex:1">Điểm của món</span><span style="color:#1F9D55;font-weight:600">{{ label }}</span></div>
+</div>
+<div style="flex:1"></div>
+<div style="width:100%;display:flex;flex-direction:column;gap:10px">
+<a href="{{ href }}" style="height:56px;border-radius:28px;background:#FFC83D;color:#111;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600">Xem bài</a>
+<a href="Main" style="height:52px;border-radius:26px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;box-shadow:0 2px 10px rgba(17,17,17,.06)">Về Khám phá</a>
+</div>
+</div>

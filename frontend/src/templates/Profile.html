@@ -1,0 +1,24 @@
+<div style="width:100%;height:100%;box-sizing:border-box;background:linear-gradient(180deg,#FFF8E4 0%,#FFFCF3 40%,#FFFFFF 80%);color:#111111;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 0;gap:16px">
+<div style="display:flex;align-items:center;gap:12px;height:44px;flex:none">
+<a href="Main" aria-label="Quay lại" style="width:44px;height:44px;border-radius:22px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(17,17,17,.06)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<span style="flex:1;font-size:20px;font-weight:600">{{ handle }}</span>
+<a href="{{ menuHref }}" aria-label="Thêm tùy chọn" style="width:44px;height:44px;border-radius:22px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(17,17,17,.06)"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg></a>
+</div>
+<div role="img" aria-label="Ảnh bìa hồ sơ" style="position:relative;height:120px;border-radius:24px;overflow:hidden;flex:none;background:{{ cover }}"></div>
+<div style="display:flex;align-items:flex-start;gap:16px;flex:none;margin-top:-56px;padding:0 4px;position:relative;z-index:1">
+<span style="width:80px;height:80px;border-radius:40px;background:{{ avBg }};color:#111;font-size:32px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;border:4px solid #FFFFFF;box-sizing:border-box;box-shadow:0 2px 10px rgba(17,17,17,.12)">{{ ini }}</span>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;margin-top:46px"><span style="font-size:24px;font-weight:700;line-height:28px">{{ name }}</span><span style="font-size:14px;line-height:20px;color:#6B6B6B">{{ bio }}</span></div>
+</div>
+<div style="display:flex;gap:8px;flex:none">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:12px 0;border-radius:20px;background:#FFFFFF;box-shadow:0 2px 10px rgba(17,17,17,.06)"><span style="font-size:20px;font-weight:700;font-variant-numeric:tabular-nums">{{ postCount }}</span><span style="font-size:13px;color:#6B6B6B">Bài đăng</span></div>
+<a href="{{ followersHref }}" style="flex:1;display:flex;flex-direction:column;align-items:center;padding:12px 0;border-radius:20px;background:#FFFFFF;box-shadow:0 2px 10px rgba(17,17,17,.06)"><span style="font-size:20px;font-weight:700;font-variant-numeric:tabular-nums">{{ followerCount }}</span><span style="font-size:13px;color:#6B6B6B">Người theo dõi</span></a>
+<a href="{{ followingHref }}" style="flex:1;display:flex;flex-direction:column;align-items:center;padding:12px 0;border-radius:20px;background:#FFFFFF;box-shadow:0 2px 10px rgba(17,17,17,.06)"><span style="font-size:20px;font-weight:700;font-variant-numeric:tabular-nums">{{ followingCount }}</span><span style="font-size:13px;color:#6B6B6B">Đang theo dõi</span></a>
+</div>
+<div style="display:flex;gap:8px;flex:none">
+<button aria-pressed="{{ on }}" onClick="{{ toggle }}" style="flex:1;height:48px;border:0;border-radius:24px;background:{{ bg }};color:{{ fg }};font-size:15px;font-weight:600">{{ label }}</button>
+<a href="{{ chatHref }}" style="flex:1;height:48px;border-radius:24px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600;box-shadow:0 2px 10px rgba(17,17,17,.06)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L3 21l1.9-6.4A8 8 0 1121 12z"></path></svg>Nhắn tin</a>
+</div>
+<div style="flex:1;min-height:0;overflow-y:auto;padding-bottom:16px"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+<sc-for list="{{ tiles }}" as="t"><a href="{{ t.href }}" aria-label="{{ t.aria }}" style="position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:{{ t.bg }}"><span style="position:absolute;left:6px;top:6px;height:24px;padding:0 8px;border-radius:12px;color:#111;display:flex;align-items:center;font-size:13px;font-weight:700;background:{{ t.color }}">{{ t.score }}</span></a></sc-for>
+</div><div style="display:{{ emptyDisplay }};flex-direction:column;align-items:center;gap:8px;padding:40px 16px;text-align:center"><span style="font-size:17px;font-weight:600">Chưa có bài đăng</span><span style="font-size:14px;line-height:20px;color:#6B6B6B">{{ emptyText }}</span></div></div>
+</div>

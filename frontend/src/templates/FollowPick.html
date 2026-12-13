@@ -1,0 +1,14 @@
+<div style="width:100%;height:100%;box-sizing:border-box;background:linear-gradient(180deg,#FFF8E4 0%,#FFFCF3 40%,#FFFFFF 80%);color:#111111;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 48px) 20px 32px;gap:20px;overflow-x:hidden;overflow-y:auto">
+<div style="display:flex;flex-direction:column;gap:8px;flex:none">
+<h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.5px">Chọn người để theo dõi</h1>
+<p style="margin:0;font-size:16px;line-height:24px;color:#6B6B6B">Bảng tin của bạn sẽ hiện món từ những người này.</p>
+</div>
+<div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:12px;min-height:60px"><span style="width:48px;height:48px;border-radius:24px;background:{{ r.color }};color:#111;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">{{ r.initial }}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:16px;font-weight:600">{{ r.name }}</span><span style="font-size:14px;color:#6B6B6B">{{ r.posts }} bài đăng</span></span><button aria-pressed="{{ r.on }}" onClick="{{ r.toggle }}" style="height:44px;padding:0 16px;border:0;border-radius:22px;background:{{ r.bg }};color:{{ r.fg }};font-size:14px;font-weight:600">{{ r.label }}</button></div>
+</sc-for>
+<div style="display:{{ emptyDisplay }};flex-direction:column;align-items:center;gap:8px;padding:40px 16px;text-align:center"><span style="font-size:17px;font-weight:600">Chưa có ai để gợi ý</span><span style="font-size:14px;line-height:20px;color:#6B6B6B">Khi có người dùng khác, họ sẽ hiện ở đây.</span></div>
+</div>
+<div style="flex:1"></div>
+<a href="Main" style="height:56px;border-radius:28px;background:#FFC83D;color:#111;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;flex:none">{{ cta }}</a>
+</div>

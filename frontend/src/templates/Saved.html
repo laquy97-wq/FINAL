@@ -1,0 +1,33 @@
+<div style="width:100%;height:100%;box-sizing:border-box;background:linear-gradient(180deg,#FFF8E4 0%,#FFFCF3 40%,#FFFFFF 80%);color:#111111;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 0;gap:16px">
+<div style="display:flex;align-items:center;gap:12px;height:44px;flex:none">
+<a href="Me" aria-label="Quay lại" style="width:44px;height:44px;border-radius:22px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(17,17,17,.06)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<h1 style="margin:0;flex:1;font-size:20px;font-weight:600">Đã lưu</h1>
+<span style="height:32px;padding:0 12px;border-radius:16px;background:#FFFFFF;display:flex;align-items:center;font-size:14px;font-weight:600;color:#6B6B6B;box-shadow:0 2px 10px rgba(17,17,17,.06)">{{ total }} món</span>
+</div>
+<div role="tablist" aria-label="Lọc món đã lưu" data-ui="saved" style="display:flex;gap:8px;flex:none">
+<button role="tab" aria-selected="{{ all }}" onClick="{{ showAll }}" style="height:44px;padding:0 18px;border:0;border-radius:22px;background:{{ bgAll }};color:{{ fgAll }};font-size:14px;font-weight:600;box-shadow:0 2px 10px rgba(17,17,17,.06)">Tất cả · {{ total }}</button>
+<button role="tab" aria-selected="{{ want }}" onClick="{{ showWant }}" style="height:44px;padding:0 18px;border:0;border-radius:22px;background:{{ bgWant }};color:{{ fgWant }};font-size:14px;font-weight:600;box-shadow:0 2px 10px rgba(17,17,17,.06)">Muốn thử · {{ wantCount }}</button>
+<button role="tab" aria-selected="{{ places }}" onClick="{{ showPlaces }}" style="height:44px;padding:0 18px;border:0;border-radius:22px;background:{{ bgPlaces }};color:#111111;font-size:14px;font-weight:600;box-shadow:0 2px 10px rgba(17,17,17,.06)">Địa điểm · {{ placeCount }}</button>
+</div>
+<div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;overflow-y:auto;padding-bottom:24px;flex:1;min-height:0">
+<sc-for list="{{ tiles }}" as="t" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:6px;background:#FFFFFF;border-radius:24px;padding:10px 6px 10px 10px;box-shadow:0 2px 10px rgba(17,17,17,.06);flex:none">
+<a href="{{ t.href }}" aria-label="{{ t.aria }}" style="display:flex;align-items:center;gap:12px;flex:1;min-width:0">
+<span style="position:relative;width:80px;height:80px;border-radius:18px;background:{{ t.bg }};overflow:hidden;flex:none"><span style="position:absolute;left:5px;top:5px;height:22px;padding:0 8px;border-radius:11px;background:{{ t.color }};color:#111;display:flex;align-items:center;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums">{{ t.score }}</span></span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+<span style="font-size:16px;font-weight:600;line-height:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.name }}</span>
+<span style="display:flex;align-items:center;gap:4px;font-size:13px;color:#6B6B6B;min-width:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.place }}</span></span>
+<span style="font-size:12px;color:#A3A3A3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.by }} đăng</span>
+<span onClick="{{ t.toggleWant }}" role="button" style="display:flex;align-self:flex-start;height:20px;padding:0 8px;border-radius:10px;background:#FFF1C9;color:#A87400;align-items:center;font-size:11px;font-weight:700">{{ t.wantLabel }}</span>
+</span>
+</a>
+<button aria-label="Bỏ lưu {{ t.name }}" onClick="{{ t.remove }}" style="width:44px;height:44px;border:0;background:none;color:#FFC83D;display:flex;align-items:center;justify-content:center;flex:none;padding:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="#FFC83D" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"></path></svg></button>
+</div>
+</sc-for>
+<sc-for list="{{ placeRows }}" as="pl"><a href="{{ pl.href }}" style="display:flex;align-items:center;min-height:56px;padding:0 18px;border-radius:18px;background:#FFFFFF;font-size:16px;font-weight:600;flex:none;box-shadow:0 2px 10px rgba(17,17,17,.06)">{{ pl.name }}</a></sc-for>
+<div style="display:{{ emptyDisplay }};flex-direction:column;align-items:center;gap:8px;padding:48px 24px;text-align:center">
+<span style="font-size:17px;font-weight:600">Chưa có món nào</span>
+<span style="font-size:14px;line-height:20px;color:#6B6B6B">Bấm biểu tượng lưu dưới bài đăng để giữ món bạn muốn thử.</span>
+</div>
+</div>
+</div>

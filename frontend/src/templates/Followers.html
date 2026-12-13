@@ -1,0 +1,16 @@
+<div style="width:100%;height:100%;box-sizing:border-box;background:linear-gradient(180deg,#FFF8E4 0%,#FFFCF3 40%,#FFFFFF 80%);color:#111111;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 0;gap:16px;overflow-x:hidden;overflow-y:auto">
+<div style="display:flex;align-items:center;gap:12px;height:44px;flex:none">
+<a href="Me" aria-label="Quay lại" style="width:44px;height:44px;border-radius:22px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(17,17,17,.06)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<h1 style="margin:0;flex:1;font-size:20px;font-weight:600">{{ title }}</h1>
+</div>
+<div role="tablist" style="display:flex;background:#FFFFFF;border-radius:24px;padding:4px;flex:none;box-shadow:0 2px 10px rgba(17,17,17,.06)">
+<button role="tab" aria-selected="{{ t0 }}" onClick="{{ tab0 }}" style="flex:1;height:44px;border:0;border-radius:22px;background:{{ bg0 }};color:{{ fg0 }};font-size:14px;font-weight:600">Người theo dõi {{ n0 }}</button>
+<button role="tab" aria-selected="{{ t1 }}" onClick="{{ tab1 }}" style="flex:1;height:44px;border:0;border-radius:22px;background:{{ bg1 }};color:{{ fg1 }};font-size:14px;font-weight:600">Đang theo dõi {{ n1 }}</button>
+</div>
+<div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:12px;min-height:60px"><a href="{{ r.href }}" style="display:flex;align-items:center;gap:12px;flex:1;min-width:0"><span style="width:48px;height:48px;border-radius:24px;background:{{ r.color }};color:#111;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">{{ r.initial }}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:16px;font-weight:600">{{ r.name }}</span><span style="font-size:14px;color:#6B6B6B">{{ r.handle }}</span></span></a><button aria-pressed="{{ r.on }}" onClick="{{ r.toggle }}" style="height:44px;padding:0 16px;border:0;border-radius:22px;background:{{ r.bg }};color:{{ r.fg }};font-size:14px;font-weight:600;flex:none">{{ r.label }}</button></div>
+</sc-for>
+<div style="display:{{ emptyDisplay }};flex-direction:column;align-items:center;gap:8px;padding:40px 16px;text-align:center"><span style="font-size:17px;font-weight:600">Chưa có ai</span><span style="font-size:14px;line-height:20px;color:#6B6B6B">Danh sách này đang trống.</span></div>
+</div>
+</div>
