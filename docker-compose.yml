@@ -1,0 +1,19 @@
+# Cấu hình CHẠY THỬ trên máy của bạn (mã xác thực hiện trên màn hình).
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_USER: snapbite, POSTGRES_PASSWORD: snapbite, POSTGRES_DB: snapbite }
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U snapbite"], interval: 3s, retries: 20 }
+  app:
+    build: .
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      DATABASE_URL: postgres://snapbite:snapbite@db:5432/snapbite
+      DEV_SHOW_OTP: "1"
+      FOOD_CHECK: "on"
+    ports: ["127.0.0.1:3000:3000"]
+    volumes:
+      - uploads:/app/backend/uploads
+      - models:/app/backend/node_modules/@huggingface/transformers/.cache
+volumes: { dbdata: {}, uploads: {}, models: {} }

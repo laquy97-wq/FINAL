@@ -1,0 +1,532 @@
+# vi|en|fr|es|zh|th|id   (câu tiếng Việt là khóa; sửa bản dịch ở đây rồi chạy: node build.js)
+Chặn {{ name }}?|Block {{ name }}?|Bloquer {{ name }} ?|¿Bloquear a {{ name }}?|屏蔽 {{ name }}？|บล็อก {{ name }}?|Blokir {{ name }}?
+{{ name }} sẽ không xem được bài đăng hay nhắn tin cho bạn. Bạn bỏ chặn được trong Cài đặt.|{{ name }} won't be able to see your posts or message you. You can unblock in Settings.|{{ name }} ne pourra plus voir vos publications ni vous écrire. Vous pouvez débloquer dans les Réglages.|{{ name }} no podrá ver tus publicaciones ni escribirte. Puedes desbloquear en Ajustes.|{{ name }} 将无法查看你的帖子或给你发消息。可在“设置”中取消屏蔽。|{{ name }} จะดูโพสต์หรือส่งข้อความหาคุณไม่ได้ ปลดบล็อกได้ในการตั้งค่า|{{ name }} tidak bisa melihat postingan atau mengirimi Anda pesan. Anda bisa membuka blokir di Pengaturan.
+Chặn {{ name }}|Block {{ name }}|Bloquer {{ name }}|Bloquear a {{ name }}|屏蔽 {{ name }}|บล็อก {{ name }}|Blokir {{ name }}
+Hủy|Cancel|Annuler|Cancelar|取消|ยกเลิก|Batal
+Quay lại|Back|Retour|Atrás|返回|ย้อนกลับ|Kembali
+Người dùng đã chặn|Blocked users|Utilisateurs bloqués|Usuarios bloqueados|已屏蔽用户|ผู้ใช้ที่บล็อก|Pengguna diblokir
+Bỏ chặn|Unblock|Débloquer|Desbloquear|取消屏蔽|ปลดบล็อก|Buka blokir
+Bạn chưa chặn ai|You haven't blocked anyone|Vous n'avez bloqué personne|No has bloqueado a nadie|你还没有屏蔽任何人|คุณยังไม่ได้บล็อกใคร|Anda belum memblokir siapa pun
+Người bạn chặn sẽ hiện ở đây.|People you block will appear here.|Les personnes bloquées apparaîtront ici.|Las personas que bloquees aparecerán aquí.|你屏蔽的人会显示在这里。|คนที่คุณบล็อกจะแสดงที่นี่|Orang yang Anda blokir akan muncul di sini.
+Cho phép dùng camera|Allow camera access|Autoriser la caméra|Permitir la cámara|允许使用相机|อนุญาตให้ใช้กล้อง|Izinkan akses kamera
+Thử lại|Try again|Réessayer|Reintentar|重试|ลองอีกครั้ง|Coba lagi
+Để sau|Later|Plus tard|Más tarde|以后再说|ไว้ทีหลัง|Nanti saja
+Đóng camera|Close camera|Fermer la caméra|Cerrar cámara|关闭相机|ปิดกล้อง|Tutup kamera
+Chế độ chụp|Capture mode|Mode de prise de vue|Modo de captura|拍摄模式|โหมดถ่ายภาพ|Mode pemotretan
+1 ảnh|1 photo|1 photo|1 foto|单张|1 รูป|1 foto
+Nhiều ảnh|Multiple|Plusieurs|Varias|多张|หลายรูป|Banyak foto
+Ảnh đã chụp|Captured photos|Photos prises|Fotos tomadas|已拍照片|รูปที่ถ่ายแล้ว|Foto yang diambil
+Ảnh selfie|Selfie photo|Selfie|Foto selfie|自拍照|รูปเซลฟี่|Foto selfie
+Đổi camera trước/sau|Switch front/back camera|Changer de caméra|Cambiar de cámara|切换前后摄像头|สลับกล้องหน้า/หลัง|Ganti kamera depan/belakang
+Chụp|Take photo|Prendre la photo|Hacer foto|拍照|ถ่ายรูป|Ambil foto
+Tiếp|Next|Suivant|Siguiente|下一步|ถัดไป|Lanjut
+Chưa có tin nhắn|No messages yet|Aucun message|Aún no hay mensajes|还没有消息|ยังไม่มีข้อความ|Belum ada pesan
+Hãy gửi lời chào đầu tiên.|Say hello first.|Envoyez le premier bonjour.|Envía el primer saludo.|发个招呼吧。|ส่งคำทักทายแรกเลย|Kirim sapaan pertama.
+Nhập tin nhắn|Type a message|Écrivez un message|Escribe un mensaje|输入消息|พิมพ์ข้อความ|Tulis pesan
+Gửi|Send|Envoyer|Enviar|发送|ส่ง|Kirim
+Bình luận · {{ total }}|Comments · {{ total }}|Commentaires · {{ total }}|Comentarios · {{ total }}|评论 · {{ total }}|ความคิดเห็น · {{ total }}|Komentar · {{ total }}
+Đóng bình luận|Close comments|Fermer les commentaires|Cerrar comentarios|关闭评论|ปิดความคิดเห็น|Tutup komentar
+Người đăng|Author|Auteur|Autor|作者|ผู้โพสต์|Pengunggah
+Trả lời|Reply|Répondre|Responder|回复|ตอบกลับ|Balas
+Thích bình luận của {{ c.name }}|Like {{ c.name }}'s comment|Aimer le commentaire de {{ c.name }}|Me gusta el comentario de {{ c.name }}|赞 {{ c.name }} 的评论|ถูกใจความคิดเห็นของ {{ c.name }}|Sukai komentar {{ c.name }}
+Chưa có bình luận|No comments yet|Aucun commentaire|Aún no hay comentarios|还没有评论|ยังไม่มีความคิดเห็น|Belum ada komentar
+Hãy là người bình luận đầu tiên.|Be the first to comment.|Soyez le premier à commenter.|Sé el primero en comentar.|来发第一条评论吧。|แสดงความคิดเห็นเป็นคนแรก|Jadilah yang pertama berkomentar.
+Viết bình luận|Write a comment|Écrire un commentaire|Escribe un comentario|写评论|เขียนความคิดเห็น|Tulis komentar
+Gửi bình luận|Send comment|Envoyer le commentaire|Enviar comentario|发送评论|ส่งความคิดเห็น|Kirim komentar
+Đóng menu|Close menu|Fermer le menu|Cerrar menú|关闭菜单|ปิดเมนู|Tutup menu
+Báo cáo bình luận|Report comment|Signaler le commentaire|Denunciar comentario|举报评论|รายงานความคิดเห็น|Laporkan komentar
+Sửa bình luận|Edit comment|Modifier le commentaire|Editar comentario|编辑评论|แก้ไขความคิดเห็น|Edit komentar
+Xóa bình luận|Delete comment|Supprimer le commentaire|Eliminar comentario|删除评论|ลบความคิดเห็น|Hapus komentar
+Vì sao bạn báo cáo bình luận này? Người viết sẽ không biết ai báo cáo.|Why are you reporting this comment? The author won't know who reported it.|Pourquoi signalez-vous ce commentaire ? L'auteur ne saura pas qui l'a signalé.|¿Por qué denuncias este comentario? El autor no sabrá quién lo hizo.|为什么举报这条评论？作者不会知道是谁举报的。|ทำไมคุณจึงรายงานความคิดเห็นนี้ ผู้เขียนจะไม่รู้ว่าใครรายงาน|Mengapa Anda melaporkan komentar ini? Penulis tidak akan tahu siapa pelapornya.
+Lý do báo cáo|Report reason|Motif du signalement|Motivo de la denuncia|举报原因|เหตุผลที่รายงาน|Alasan laporan
+Gửi báo cáo|Submit report|Envoyer le signalement|Enviar denuncia|提交举报|ส่งรายงาน|Kirim laporan
+Đã gửi báo cáo|Report sent|Signalement envoyé|Denuncia enviada|举报已提交|ส่งรายงานแล้ว|Laporan terkirim
+Lý do: {{ chosen }}. Chúng tôi sẽ xem xét trong 24 giờ và ẩn bình luận này khỏi danh sách của bạn.|Reason: {{ chosen }}. We'll review it within 24 hours and hide this comment from your list.|Motif : {{ chosen }}. Nous l'examinerons sous 24 heures et masquerons ce commentaire de votre liste.|Motivo: {{ chosen }}. Lo revisaremos en 24 horas y ocultaremos este comentario de tu lista.|原因：{{ chosen }}。我们将在 24 小时内审核，并从你的列表中隐藏该评论。|เหตุผล: {{ chosen }} เราจะตรวจสอบภายใน 24 ชั่วโมง และซ่อนความคิดเห็นนี้จากรายการของคุณ|Alasan: {{ chosen }}. Kami akan meninjau dalam 24 jam dan menyembunyikan komentar ini dari daftar Anda.
+Xong|Done|OK|Listo|完成|เสร็จสิ้น|Selesai
+Xóa bình luận này? Bạn không thể hoàn tác.|Delete this comment? This can't be undone.|Supprimer ce commentaire ? Action irréversible.|¿Eliminar este comentario? No se puede deshacer.|删除这条评论？此操作无法撤销。|ลบความคิดเห็นนี้ใช่ไหม ย้อนกลับไม่ได้|Hapus komentar ini? Tidak bisa dibatalkan.
+Xóa|Delete|Supprimer|Eliminar|删除|ลบ|Hapus
+Xóa tài khoản|Delete account|Supprimer le compte|Eliminar cuenta|删除账号|ลบบัญชี|Hapus akun
+Việc này không hoàn tác được|This can't be undone|Cette action est irréversible|Esto no se puede deshacer|此操作无法撤销|การกระทำนี้ย้อนกลับไม่ได้|Tindakan ini tidak bisa dibatalkan
+Hồ sơ, {{ count }} bài đăng, điểm số, tin nhắn và danh sách theo dõi sẽ bị xóa vĩnh viễn.|Your profile, {{ count }} posts, scores, messages and follow lists will be permanently deleted.|Votre profil, vos {{ count }} publications, notes, messages et abonnements seront définitivement supprimés.|Tu perfil, {{ count }} publicaciones, puntuaciones, mensajes y listas de seguidos se eliminarán para siempre.|你的资料、{{ count }} 条帖子、评分、消息和关注列表将被永久删除。|โปรไฟล์ โพสต์ {{ count }} รายการ คะแนน ข้อความ และรายการติดตามจะถูกลบถาวร|Profil, {{ count }} postingan, skor, pesan, dan daftar ikuti Anda akan dihapus permanen.
+Gõ XÓA để xác nhận|Type DELETE to confirm|Tapez SUPPRIMER pour confirmer|Escribe ELIMINAR para confirmar|输入“删除”以确认|พิมพ์ ลบ เพื่อยืนยัน|Ketik HAPUS untuk konfirmasi
+XÓA|DELETE|SUPPRIMER|ELIMINAR|删除|ลบ|HAPUS
+Xóa tài khoản vĩnh viễn|Delete account permanently|Supprimer définitivement|Eliminar para siempre|永久删除账号|ลบบัญชีถาวร|Hapus akun permanen
+Giữ tài khoản|Keep my account|Garder mon compte|Conservar mi cuenta|保留账号|เก็บบัญชีไว้|Pertahankan akun
+Xóa bài này?|Delete this post?|Supprimer cette publication ?|¿Eliminar esta publicación?|删除这条帖子？|ลบโพสต์นี้ใช่ไหม|Hapus postingan ini?
+Ảnh, điểm và bình luận sẽ bị xóa. Bạn không hoàn tác được.|The photos, score and comments will be deleted. You can't undo this.|Les photos, la note et les commentaires seront supprimés. Action irréversible.|Se eliminarán las fotos, la puntuación y los comentarios. No se puede deshacer.|照片、评分和评论都会被删除，且无法撤销。|รูป คะแนน และความคิดเห็นจะถูกลบ ย้อนกลับไม่ได้|Foto, skor, dan komentar akan dihapus. Tidak bisa dibatalkan.
+Xóa bài|Delete post|Supprimer|Eliminar publicación|删除帖子|ลบโพสต์|Hapus postingan
+Giữ lại|Keep it|Conserver|Conservar|保留|เก็บไว้|Simpan saja
+Chỉnh sửa hồ sơ|Edit profile|Modifier le profil|Editar perfil|编辑资料|แก้ไขโปรไฟล์|Edit profil
+Lưu|Save|Enregistrer|Guardar|保存|บันทึก|Simpan
+Ảnh bìa hồ sơ|Profile cover photo|Photo de couverture|Foto de portada|主页封面|รูปปกโปรไฟล์|Foto sampul profil
+Đổi ảnh bìa|Change cover photo|Changer la couverture|Cambiar portada|更换封面|เปลี่ยนรูปปก|Ganti foto sampul
+Đổi ảnh đại diện|Change profile photo|Changer la photo de profil|Cambiar foto de perfil|更换头像|เปลี่ยนรูปโปรไฟล์|Ganti foto profil
+Bấm vào ảnh đại diện hoặc ảnh bìa để chọn ảnh từ thư viện.|Tap your profile or cover photo to choose one from your library.|Touchez votre photo de profil ou de couverture pour en choisir une dans la galerie.|Toca tu foto de perfil o portada para elegir una de la galería.|点按头像或封面即可从相册选择照片。|แตะรูปโปรไฟล์หรือรูปปกเพื่อเลือกจากคลังภาพ|Ketuk foto profil atau sampul untuk memilih dari galeri.
+Tên|Name|Nom|Nombre|名称|ชื่อ|Nama
+ID người dùng|User ID|Identifiant|ID de usuario|用户 ID|ID ผู้ใช้|ID pengguna
+Mô tả|Description|Description|Descripción|简介|คำอธิบาย|Deskripsi
+Đóng bộ lọc|Close filters|Fermer les filtres|Cerrar filtros|关闭筛选|ปิดตัวกรอง|Tutup filter
+Bộ lọc|Filters|Filtres|Filtros|筛选|ตัวกรอง|Filter
+Đặt lại|Reset|Réinitialiser|Restablecer|重置|รีเซ็ต|Atur ulang
+Điểm từ|Minimum score|Note minimale|Puntuación mínima|最低评分|คะแนนตั้งแต่|Skor minimal
+Khoảng cách (Gần tôi)|Distance (Near me)|Distance (près de moi)|Distancia (cerca de mí)|距离（我附近）|ระยะทาง (ใกล้ฉัน)|Jarak (dekat saya)
+Trong {{ kmText }} km|Within {{ kmText }} km|Dans un rayon de {{ kmText }} km|A menos de {{ kmText }} km|{{ kmText }} 公里内|ภายใน {{ kmText }} กม.|Dalam {{ kmText }} km
+Khoảng cách tối đa, km|Maximum distance, km|Distance maximale, km|Distancia máxima, km|最大距离（公里）|ระยะทางสูงสุด (กม.)|Jarak maksimum, km
+Chỉ bài có ghim địa điểm|Only posts with a pinned location|Seulement avec lieu épinglé|Solo con ubicación fijada|仅显示已标记位置的帖子|เฉพาะโพสต์ที่ปักหมุดตำแหน่ง|Hanya postingan berlokasi
+Áp dụng|Apply|Appliquer|Aplicar|应用|ใช้|Terapkan
+Bảng tin|Feed|Fil|Inicio|动态|ฟีด|Beranda
+Khám phá|Explore|Explorer|Explorar|发现|สำรวจ|Jelajah
+Đang theo dõi|Following|Abonnements|Siguiendo|已关注|กำลังติดตาม|Mengikuti
+Tìm kiếm|Search|Rechercher|Buscar|搜索|ค้นหา|Cari
+Chưa theo dõi ai|Not following anyone yet|Vous ne suivez personne|Aún no sigues a nadie|还没有关注任何人|ยังไม่ได้ติดตามใคร|Belum mengikuti siapa pun
+Theo dõi người dùng để thấy món của họ ở đây.|Follow people to see their dishes here.|Suivez des personnes pour voir leurs plats ici.|Sigue a personas para ver sus platos aquí.|关注他人后，他们的美食会显示在这里。|ติดตามผู้ใช้เพื่อดูเมนูของพวกเขาที่นี่|Ikuti pengguna untuk melihat hidangan mereka di sini.
+Tìm người để theo dõi|Find people to follow|Trouver des personnes|Buscar personas|寻找可关注的人|หาคนติดตาม|Cari orang untuk diikuti
+Điều hướng chính|Main navigation|Navigation principale|Navegación principal|主导航|เมนูหลัก|Navigasi utama
+Tin nhắn|Messages|Messages|Mensajes|消息|ข้อความ|Pesan
+Chụp món đang ăn|Capture your dish|Photographier votre plat|Fotografiar tu plato|拍下正在吃的美食|ถ่ายเมนูที่กำลังกิน|Foto hidangan Anda
+Thông báo|Alerts|Alertes|Avisos|通知|แจ้งเตือน|Notifikasi
+Tôi|Me|Moi|Yo|我|ฉัน|Saya
+Chọn người để theo dõi|Choose people to follow|Choisissez qui suivre|Elige a quién seguir|选择要关注的人|เลือกคนที่จะติดตาม|Pilih orang untuk diikuti
+Bảng tin của bạn sẽ hiện món từ những người này.|Your feed will show dishes from these people.|Votre fil affichera leurs plats.|Tu inicio mostrará sus platos.|你的动态会显示这些人的美食。|ฟีดของคุณจะแสดงเมนูจากคนเหล่านี้|Beranda Anda akan menampilkan hidangan dari mereka.
+{{ r.posts }} bài đăng|Posts: {{ r.posts }}|Publications : {{ r.posts }}|Publicaciones: {{ r.posts }}|{{ r.posts }} 条帖子|{{ r.posts }} โพสต์|{{ r.posts }} postingan
+Chưa có ai để gợi ý|No suggestions yet|Aucune suggestion|Aún no hay sugerencias|暂无推荐|ยังไม่มีคำแนะนำ|Belum ada saran
+Khi có người dùng khác, họ sẽ hiện ở đây.|When other users join, they'll appear here.|Les nouveaux utilisateurs apparaîtront ici.|Cuando haya otros usuarios, aparecerán aquí.|有其他用户后会显示在这里。|เมื่อมีผู้ใช้อื่น จะแสดงที่นี่|Pengguna lain akan muncul di sini.
+Người theo dõi {{ n0 }}|Followers {{ n0 }}|Abonnés {{ n0 }}|Seguidores {{ n0 }}|粉丝 {{ n0 }}|ผู้ติดตาม {{ n0 }}|Pengikut {{ n0 }}
+Đang theo dõi {{ n1 }}|Following {{ n1 }}|Abonnements {{ n1 }}|Siguiendo {{ n1 }}|关注 {{ n1 }}|กำลังติดตาม {{ n1 }}|Mengikuti {{ n1 }}
+Chưa có ai|No one yet|Personne pour l'instant|Nadie todavía|暂时没有人|ยังไม่มีใคร|Belum ada
+Danh sách này đang trống.|This list is empty.|Cette liste est vide.|Esta lista está vacía.|列表为空。|รายการนี้ว่างอยู่|Daftar ini kosong.
+Quên mật khẩu?|Forgot password?|Mot de passe oublié ?|¿Olvidaste la contraseña?|忘记密码？|ลืมรหัสผ่าน?|Lupa kata sandi?
+Nhập số điện thoại hoặc email đã đăng ký. SnapBite sẽ gửi mã 6 số để bạn đặt lại mật khẩu.|Enter your registered phone number or email. SnapBite will send a 6-digit code to reset your password.|Saisissez votre numéro ou e-mail d'inscription. SnapBite enverra un code à 6 chiffres.|Introduce tu teléfono o correo registrado. SnapBite enviará un código de 6 dígitos.|输入注册时使用的手机号或邮箱，SnapBite 会发送 6 位验证码。|กรอกเบอร์โทรหรืออีเมลที่ลงทะเบียนไว้ SnapBite จะส่งรหัส 6 หลักให้ตั้งรหัสผ่านใหม่|Masukkan nomor telepon atau email terdaftar. SnapBite akan mengirim kode 6 digit.
+Cách đăng nhập|Sign-in method|Mode de connexion|Método de acceso|登录方式|วิธีเข้าสู่ระบบ|Cara masuk
+Số điện thoại|Phone number|Téléphone|Teléfono|手机号|เบอร์โทร|Nomor telepon
+Chọn mã vùng|Choose country code|Choisir l'indicatif|Elegir prefijo|选择国家/地区代码|เลือกรหัสประเทศ|Pilih kode negara
+Nhập số điện thoại|Enter phone number|Saisissez le numéro|Introduce el número|输入手机号|กรอกเบอร์โทร|Masukkan nomor telepon
+Nhập email|Enter email|Saisissez l'e-mail|Introduce el correo|输入邮箱|กรอกอีเมล|Masukkan email
+Gửi mã|Send code|Envoyer le code|Enviar código|发送验证码|ส่งรหัส|Kirim kode
+Nhớ ra rồi? Đăng nhập|Remembered it? Sign in|Ça vous revient ? Se connecter|¿La recordaste? Inicia sesión|想起来了？去登录|จำได้แล้ว? เข้าสู่ระบบ|Sudah ingat? Masuk
+Trợ giúp|Help|Aide|Ayuda|帮助|ความช่วยเหลือ|Bantuan
+Điều khoản sử dụng|Terms of use|Conditions d'utilisation|Términos de uso|使用条款|ข้อกำหนดการใช้งาน|Ketentuan penggunaan
+Chính sách quyền riêng tư|Privacy policy|Politique de confidentialité|Política de privacidad|隐私政策|นโยบายความเป็นส่วนตัว|Kebijakan privasi
+Xem lại giới thiệu SnapBite|See the SnapBite intro again|Revoir la présentation|Ver de nuevo la introducción|重新查看 SnapBite 介绍|ดูแนะนำ SnapBite อีกครั้ง|Lihat lagi pengenalan SnapBite
+Tin nhắn mới|New messages|Nouveaux messages|Mensajes nuevos|新消息|ข้อความใหม่|Pesan baru
+Gửi một món ngon cho bạn bè để bắt đầu trò chuyện.|Send a tasty dish to friends to start chatting.|Envoyez un bon plat à vos amis pour discuter.|Envía un plato rico a tus amigos para chatear.|把美食发给朋友，开始聊天吧。|ส่งเมนูอร่อยให้เพื่อนเพื่อเริ่มแชต|Kirim hidangan enak ke teman untuk mulai mengobrol.
+Nhắn tin mới|New message|Nouveau message|Nuevo mensaje|发新消息|ข้อความใหม่|Pesan baru
+SnapBite hoạt động thế nào|How SnapBite works|Comment marche SnapBite|Cómo funciona SnapBite|SnapBite 怎么用|SnapBite ทำงานอย่างไร|Cara kerja SnapBite
+Ba nguyên tắc để mọi bài đăng đều đáng tin.|Three rules that keep every post trustworthy.|Trois règles pour des publications fiables.|Tres reglas para que cada publicación sea fiable.|三条原则，让每条帖子都可信。|กฎสามข้อที่ทำให้ทุกโพสต์น่าเชื่อถือ|Tiga aturan agar setiap postingan tepercaya.
+Chỉ ảnh chụp trực tiếp|Live photos only|Photos en direct uniquement|Solo fotos en directo|只用现场拍摄的照片|ใช้เฉพาะรูปถ่ายสด|Hanya foto langsung
+Không tải ảnh có sẵn, nên bạn thấy món thật, đúng lúc.|No library uploads, so you see real food, right then.|Pas d'import : vous voyez de vrais plats, sur le moment.|Sin subir de la galería: ves comida real, en el momento.|不能上传相册照片，看到的都是当下的真实美食。|ไม่อัปโหลดรูปเก่า คุณจึงเห็นอาหารจริง ณ ตอนนั้น|Tanpa unggah dari galeri, jadi Anda melihat makanan asli saat itu juga.
+Chấm điểm món, không chấm quán|Rate the dish, not the venue|Notez le plat, pas le lieu|Puntúa el plato, no el local|给菜打分，不给店打分|ให้คะแนนเมนู ไม่ใช่ร้าน|Nilai hidangannya, bukan tempatnya
+Điểm từ 1.0 đến 10.0 thuộc về món bạn vừa ăn.|A score from 1.0 to 10.0 belongs to the dish you just ate.|La note de 1.0 à 10.0 porte sur le plat que vous venez de manger.|La nota de 1.0 a 10.0 es del plato que acabas de comer.|1.0 到 10.0 分针对你刚吃的那道菜。|คะแนน 1.0 ถึง 10.0 เป็นของเมนูที่คุณเพิ่งกิน|Skor 1.0 sampai 10.0 milik hidangan yang baru Anda makan.
+Địa điểm là tùy chọn|Location is optional|Le lieu est facultatif|La ubicación es opcional|位置可选|ตำแหน่งเป็นทางเลือก|Lokasi bersifat opsional
+Bạn chọn hiện tên quán, khu vực hoặc ẩn hẳn.|You choose to show the venue name, the area, or hide it.|Affichez le nom, le quartier, ou masquez tout.|Tú eliges mostrar el nombre, la zona o nada.|可选择显示店名、区域或完全隐藏。|คุณเลือกได้ว่าจะแสดงชื่อร้าน พื้นที่ หรือซ่อน|Anda memilih menampilkan nama tempat, area, atau menyembunyikannya.
+Bật vị trí để ghim quán|Turn on location to pin the spot|Activez la position pour épingler|Activa la ubicación para fijar el sitio|开启定位以标记地点|เปิดตำแหน่งเพื่อปักหมุดร้าน|Aktifkan lokasi untuk menandai tempat
+SnapBite dùng vị trí thiết bị để ghim nơi bạn đang ăn, kể cả quán vỉa hè không có tên. Bạn vẫn đăng bình thường khi không bật, chỉ là bài sẽ không có địa điểm.|SnapBite uses your device location to pin where you're eating, even an unnamed street stall. You can still post without it; the post just won't have a place.|SnapBite utilise la position de l'appareil pour épingler l'endroit, même un stand sans nom. Sans elle, vous pouvez publier, mais sans lieu.|SnapBite usa la ubicación del dispositivo para fijar dónde comes, incluso un puesto sin nombre. Sin ella puedes publicar, pero sin lugar.|SnapBite 用设备位置标记你用餐的地方，无名路边摊也可以。不开启也能发帖，只是没有位置。|SnapBite ใช้ตำแหน่งอุปกรณ์ปักหมุดที่ที่คุณกิน แม้เป็นร้านข้างทางไม่มีชื่อ ไม่เปิดก็โพสต์ได้ เพียงแต่ไม่มีตำแหน่ง|SnapBite memakai lokasi perangkat untuk menandai tempat Anda makan, termasuk lapak tanpa nama. Anda tetap bisa memposting tanpanya, hanya tanpa lokasi.
+Mở cài đặt|Open settings|Ouvrir les réglages|Abrir ajustes|打开设置|เปิดการตั้งค่า|Buka pengaturan
+Đăng không ghim địa điểm|Post without a location|Publier sans lieu|Publicar sin ubicación|不带位置发布|โพสต์โดยไม่ปักหมุด|Posting tanpa lokasi
+Mật khẩu|Password|Mot de passe|Contraseña|密码|รหัสผ่าน|Kata sandi
+Nhập mật khẩu|Enter password|Saisissez le mot de passe|Introduce la contraseña|输入密码|กรอกรหัสผ่าน|Masukkan kata sandi
+Hiện hoặc ẩn mật khẩu|Show or hide password|Afficher ou masquer|Mostrar u ocultar contraseña|显示或隐藏密码|แสดงหรือซ่อนรหัสผ่าน|Tampilkan atau sembunyikan kata sandi
+Đăng nhập|Sign in|Se connecter|Iniciar sesión|登录|เข้าสู่ระบบ|Masuk
+Chưa có tài khoản?|No account yet?|Pas encore de compte ?|¿No tienes cuenta?|还没有账号？|ยังไม่มีบัญชี?|Belum punya akun?
+Đăng ký|Sign up|S'inscrire|Regístrate|注册|สมัครสมาชิก|Daftar
+Khám phá, không cần đăng nhập|Browse without signing in|Explorer sans compte|Explorar sin cuenta|无需登录，先逛逛|ดูได้โดยไม่ต้องเข้าสู่ระบบ|Jelajahi tanpa masuk
+Đăng nhập để tiếp tục|Sign in to continue|Connectez-vous pour continuer|Inicia sesión para continuar|登录后继续|เข้าสู่ระบบเพื่อดำเนินการต่อ|Masuk untuk melanjutkan
+Bạn có thể lướt xem món ăn thoải mái. Thả tim, bình luận, theo dõi, lưu món và đăng bài cần có tài khoản.|Browse dishes freely. Liking, commenting, following, saving and posting need an account.|Parcourez librement. Aimer, commenter, suivre, enregistrer et publier nécessitent un compte.|Explora libremente. Para dar me gusta, comentar, seguir, guardar y publicar necesitas una cuenta.|可以随意浏览。点赞、评论、关注、收藏和发帖需要账号。|เลื่อนดูอาหารได้ตามสบาย การกดถูกใจ คอมเมนต์ ติดตาม บันทึก และโพสต์ต้องมีบัญชี|Jelajahi sepuasnya. Menyukai, berkomentar, mengikuti, menyimpan, dan memposting perlu akun.
+Để sau, tiếp tục lướt|Later, keep browsing|Plus tard, continuer|Luego, seguir explorando|以后再说，继续浏览|ไว้ทีหลัง ดูต่อ|Nanti, lanjut lihat-lihat
+Cài đặt|Settings|Réglages|Ajustes|设置|การตั้งค่า|Pengaturan
+Đăng xuất khỏi SnapBite?|Sign out of SnapBite?|Se déconnecter de SnapBite ?|¿Cerrar sesión en SnapBite?|退出 SnapBite？|ออกจากระบบ SnapBite?|Keluar dari SnapBite?
+Bài đăng và điểm của bạn vẫn được giữ. Bạn đăng nhập lại bằng {{ method }}.|Your posts and scores are kept. Sign in again with your {{ method }}.|Vos publications et notes sont conservées. Reconnectez-vous avec votre {{ method }}.|Tus publicaciones y notas se conservan. Vuelve a entrar con tu {{ method }}.|你的帖子和评分会保留。可用{{ method }}重新登录。|โพสต์และคะแนนยังคงอยู่ เข้าสู่ระบบอีกครั้งด้วย{{ method }}|Postingan dan skor Anda tetap tersimpan. Masuk lagi dengan {{ method }}.
+Đăng xuất|Sign out|Se déconnecter|Cerrar sesión|退出登录|ออกจากระบบ|Keluar
+Ở lại|Stay|Rester|Quedarme|留下|อยู่ต่อ|Tetap di sini
+Khám phá trên bản đồ|Explore on the map|Explorer sur la carte|Explorar en el mapa|在地图上发现|สำรวจบนแผนที่|Jelajahi di peta
+Ảnh trước|Previous photo|Photo précédente|Foto anterior|上一张|รูปก่อนหน้า|Foto sebelumnya
+Ảnh sau|Next photo|Photo suivante|Foto siguiente|下一张|รูปถัดไป|Foto berikutnya
+Xem trên bản đồ|View on map|Voir sur la carte|Ver en el mapa|在地图上查看|ดูบนแผนที่|Lihat di peta
+Thả tim|Like|J'aime|Me gusta|点赞|ถูกใจ|Suka
+Xem bình luận|View comments|Voir les commentaires|Ver comentarios|查看评论|ดูความคิดเห็น|Lihat komentar
+Chia sẻ|Share|Partager|Compartir|分享|แชร์|Bagikan
+Lưu món này|Save this dish|Enregistrer ce plat|Guardar este plato|收藏这道菜|บันทึกเมนูนี้|Simpan hidangan ini
+Thêm tùy chọn|More options|Plus d'options|Más opciones|更多选项|ตัวเลือกเพิ่มเติม|Opsi lainnya
+Tìm trên bản đồ|Search the map|Chercher sur la carte|Buscar en el mapa|在地图上搜索|ค้นหาบนแผนที่|Cari di peta
+Tìm món, quán, khu vực|Dish, venue, area|Plat, lieu, quartier|Plato, local, zona|搜索菜品、店铺、区域|ค้นหาเมนู ร้าน พื้นที่|Hidangan, tempat, area
+Về vị trí của tôi|Go to my location|Ma position|Ir a mi ubicación|回到我的位置|ไปยังตำแหน่งของฉัน|Ke lokasi saya
+Chỉ đường|Directions|Itinéraire|Cómo llegar|路线|เส้นทาง|Rute
+Xem bài|View post|Voir|Ver publicación|查看帖子|ดูโพสต์|Lihat postingan
+Bài đăng|Posts|Publications|Publicaciones|帖子|โพสต์|Postingan
+Người theo dõi|Followers|Abonnés|Seguidores|粉丝|ผู้ติดตาม|Pengikut
+Đã lưu|Saved|Enregistrés|Guardados|收藏|ที่บันทึก|Tersimpan
+Chưa có bài đăng|No posts yet|Aucune publication|Aún no hay publicaciones|还没有帖子|ยังไม่มีโพสต์|Belum ada postingan
+Tìm người|Find people|Trouver des personnes|Buscar personas|查找用户|ค้นหาผู้คน|Cari orang
+Tìm người bạn theo dõi|Search people you follow|Chercher parmi vos abonnements|Busca entre quienes sigues|搜索你关注的人|ค้นหาคนที่คุณติดตาม|Cari orang yang Anda ikuti
+Người bạn theo dõi|People you follow|Vos abonnements|Personas que sigues|你关注的人|คนที่คุณติดตาม|Orang yang Anda ikuti
+Không tìm thấy ai. Bạn chỉ nhắn được cho người đã bật nhận tin nhắn.|No one found. You can only message people who accept messages.|Personne trouvé. Seuls ceux qui acceptent les messages sont joignables.|No se encontró a nadie. Solo puedes escribir a quien acepta mensajes.|没有找到。只能给开启了私信的人发消息。|ไม่พบใคร คุณส่งข้อความได้เฉพาะคนที่เปิดรับข้อความ|Tidak ditemukan. Anda hanya bisa mengirim pesan ke orang yang menerima pesan.
+Tìm món hoặc quán|Search dishes or venues|Chercher un plat ou un lieu|Buscar platos o locales|搜索菜品或店铺|ค้นหาเมนูหรือร้าน|Cari hidangan atau tempat
+Không có món phù hợp|No matching dishes|Aucun plat correspondant|No hay platos que coincidan|没有符合的美食|ไม่พบเมนูที่ตรงกัน|Tidak ada hidangan yang cocok
+Thử đổi từ khóa hoặc bỏ bớt bộ lọc.|Try another keyword or fewer filters.|Essayez un autre mot ou moins de filtres.|Prueba otra palabra o menos filtros.|换个关键词或减少筛选条件。|ลองเปลี่ยนคำค้นหรือลดตัวกรอง|Coba kata kunci lain atau kurangi filter.
+Chỉnh bộ lọc|Edit filters|Modifier les filtres|Ajustar filtros|调整筛选|ปรับตัวกรอง|Ubah filter
+Thông báo đẩy được bật trong Cài đặt của máy. Ở đây bạn chọn loại nào được gửi.|Push notifications are turned on in your device settings. Here you choose which ones to receive.|Les notifications push s'activent dans les réglages de l'appareil. Choisissez ici lesquelles recevoir.|Las notificaciones push se activan en los ajustes del dispositivo. Aquí eliges cuáles recibir.|推送通知在设备设置中开启，这里选择接收哪些类型。|การแจ้งเตือนเปิดได้ในการตั้งค่าเครื่อง ที่นี่เลือกว่าจะรับประเภทใด|Notifikasi push diaktifkan di pengaturan perangkat. Di sini Anda memilih jenisnya.
+Chưa có thông báo|No notifications yet|Aucune notification|Aún no hay notificaciones|还没有通知|ยังไม่มีการแจ้งเตือน|Belum ada notifikasi
+Lượt thích, bình luận và người theo dõi mới sẽ hiện ở đây.|New likes, comments and followers will appear here.|Les mentions J'aime, commentaires et abonnés apparaîtront ici.|Aquí verás me gusta, comentarios y seguidores nuevos.|新的点赞、评论和粉丝会显示在这里。|ยอดถูกใจ ความคิดเห็น และผู้ติดตามใหม่จะแสดงที่นี่|Suka, komentar, dan pengikut baru akan muncul di sini.
+Không có kết nối|No connection|Pas de connexion|Sin conexión|无网络连接|ไม่มีการเชื่อมต่อ|Tidak ada koneksi
+Kiểm tra mạng rồi thử lại. Bạn chưa thể xem hay đăng món lúc này.|Check your network and try again. You can't view or post right now.|Vérifiez le réseau puis réessayez. Impossible de consulter ou publier pour l'instant.|Revisa la red e inténtalo de nuevo. Ahora no puedes ver ni publicar.|请检查网络后重试。目前无法浏览或发帖。|ตรวจสอบเครือข่ายแล้วลองใหม่ ขณะนี้ยังดูหรือโพสต์ไม่ได้|Periksa jaringan lalu coba lagi. Saat ini Anda belum bisa melihat atau memposting.
+Nhập mã xác thực|Enter verification code|Saisissez le code|Introduce el código|输入验证码|กรอกรหัสยืนยัน|Masukkan kode verifikasi
+Mã gồm 6 số đã gửi tới số điện thoại hoặc email bạn vừa đăng ký.|A 6-digit code was sent to the phone number or email you just registered.|Un code à 6 chiffres a été envoyé au numéro ou à l'e-mail indiqué.|Enviamos un código de 6 dígitos al teléfono o correo registrado.|6 位验证码已发送到你刚注册的手机号或邮箱。|ส่งรหัส 6 หลักไปยังเบอร์โทรหรืออีเมลที่เพิ่งสมัครแล้ว|Kode 6 digit telah dikirim ke nomor atau email yang baru Anda daftarkan.
+Mã xác thực|Verification code|Code de vérification|Código de verificación|验证码|รหัสยืนยัน|Kode verifikasi
+Xác nhận|Confirm|Confirmer|Confirmar|确认|ยืนยัน|Konfirmasi
+Gửi lại mã|Resend code|Renvoyer le code|Reenviar código|重新发送|ส่งรหัสอีกครั้ง|Kirim ulang kode
+Ghim vị trí|Pin location|Épingler le lieu|Fijar ubicación|标记位置|ปักหมุดตำแหน่ง|Tandai lokasi
+Vị trí thiết bị của bạn|Your device location|Position de votre appareil|Ubicación de tu dispositivo|你的设备位置|ตำแหน่งอุปกรณ์ของคุณ|Lokasi perangkat Anda
+Định vị lại|Locate again|Relocaliser|Volver a ubicar|重新定位|ระบุตำแหน่งใหม่|Cari lokasi lagi
+Người khác thấy|Others see|Les autres voient|Los demás ven|他人可见|ผู้อื่นเห็น|Orang lain melihat
+Hiển thị địa điểm|Location display|Affichage du lieu|Cómo mostrar el lugar|位置显示方式|การแสดงตำแหน่ง|Tampilan lokasi
+Địa điểm|Place|Lieu|Lugar|地点|สถานที่|Tempat
+Điểm thuộc từng món, không phải điểm của quán.|Scores belong to each dish, not to the venue.|Les notes portent sur les plats, pas sur le lieu.|Las notas son de cada plato, no del local.|分数属于每道菜，而不是店铺。|คะแนนเป็นของแต่ละเมนู ไม่ใช่ของร้าน|Skor milik tiap hidangan, bukan tempatnya.
+Điểm trung bình|Average score|Note moyenne|Nota media|平均分|คะแนนเฉลี่ย|Skor rata-rata
+Mới nhất|Newest|Récents|Recientes|最新|ล่าสุด|Terbaru
+Điểm cao|Top rated|Mieux notés|Mejor puntuados|高分|คะแนนสูง|Skor tinggi
+Chưa có bài SnapBite nào ở đây.|No SnapBite posts here yet.|Aucune publication ici.|Aún no hay publicaciones aquí.|这里还没有 SnapBite 帖子。|ที่นี่ยังไม่มีโพสต์ SnapBite|Belum ada postingan SnapBite di sini.
+Đăng bài|New post|Publier|Nueva publicación|发布帖子|สร้างโพสต์|Buat postingan
+Chụp thêm ảnh|Take more photos|Ajouter des photos|Tomar más fotos|继续拍照|ถ่ายรูปเพิ่ม|Ambil foto lagi
+Chụp thêm|Add photo|Ajouter|Añadir|加拍|ถ่ายเพิ่ม|Tambah
+Chụp ảnh|Take a photo|Prendre une photo|Tomar foto|拍照|ถ่ายรูป|Ambil foto
+Chưa có ảnh. Bấm để chụp|No photo yet. Tap to take one|Aucune photo. Touchez pour en prendre une|Sin foto. Toca para hacer una|还没有照片，点按拍摄|ยังไม่มีรูป แตะเพื่อถ่าย|Belum ada foto. Ketuk untuk memotret
+Xóa ảnh này|Remove this photo|Retirer cette photo|Quitar esta foto|删除这张照片|ลบรูปนี้|Hapus foto ini
+Hương vị thế nào|How did it taste|Verdict gustatif|¿Qué tal sabe?|味道如何|รสชาติเป็นอย่างไร|Bagaimana rasanya
+Điểm từ 1.0 đến 10.0|Score from 1.0 to 10.0|Note de 1.0 à 10.0|Puntuación de 1.0 a 10.0|评分 1.0 到 10.0|คะแนน 1.0 ถึง 10.0|Skor 1.0 sampai 10.0
+Tên quán hoặc địa chỉ|Venue name or address|Nom du lieu ou adresse|Nombre o dirección del local|店名或地址|ชื่อร้านหรือที่อยู่|Nama tempat atau alamat
+Vài chữ về món vừa ăn|A few words about the dish|Quelques mots sur le plat|Unas palabras sobre el plato|说说这道菜|เล่าถึงเมนูนี้สักนิด|Sedikit cerita tentang hidangan
+Quán mời hoặc tài trợ|Invited or sponsored|Invitation ou sponsorisé|Invitación o patrocinio|商家邀请或赞助|ร้านเชิญหรือสนับสนุน|Diundang atau disponsori
+Báo cáo bài đăng|Report post|Signaler la publication|Denunciar publicación|举报帖子|รายงานโพสต์|Laporkan postingan
+Ẩn bài này|Hide this post|Masquer la publication|Ocultar publicación|隐藏此帖|ซ่อนโพสต์นี้|Sembunyikan postingan
+Sao chép liên kết|Copy link|Copier le lien|Copiar enlace|复制链接|คัดลอกลิงก์|Salin tautan
+Sửa mô tả và điểm|Edit caption and score|Modifier le texte et la note|Editar texto y nota|修改描述和评分|แก้ไขคำบรรยายและคะแนน|Edit keterangan dan skor
+Đổi cách hiện địa điểm|Change how location shows|Modifier l'affichage du lieu|Cambiar cómo se ve el lugar|更改位置显示方式|เปลี่ยนการแสดงตำแหน่ง|Ubah tampilan lokasi
+Đã đăng món của bạn|Your dish is posted|Votre plat est publié|Tu plato está publicado|美食已发布|โพสต์เมนูของคุณแล้ว|Hidangan Anda sudah diposting
+Bài sẽ hiện ngay ở Khám phá và trên hồ sơ của bạn.|It's now in Explore and on your profile.|Il apparaît dans Explorer et sur votre profil.|Ya aparece en Explorar y en tu perfil.|帖子已显示在“发现”和你的主页。|โพสต์แสดงในหน้าสำรวจและโปรไฟล์ของคุณแล้ว|Sudah tampil di Jelajah dan profil Anda.
+Ảnh chụp món ăn|Food photos|Photos du plat|Fotos del plato|美食照片|รูปอาหาร|Foto makanan
+Điểm của món|Dish score|Note du plat|Nota del plato|菜品评分|คะแนนเมนู|Skor hidangan
+Về Khám phá|Back to Explore|Retour à Explorer|Volver a Explorar|返回发现|กลับไปหน้าสำรวจ|Kembali ke Jelajah
+Quyền riêng tư|Privacy|Confidentialité|Privacidad|隐私|ความเป็นส่วนตัว|Privasi
+Địa điểm khi đăng|Location when posting|Lieu à la publication|Ubicación al publicar|发帖时的位置|ตำแหน่งเมื่อโพสต์|Lokasi saat memposting
+{{ locNote }} Áp dụng cho bài mới. Bạn vẫn đổi được cho từng bài khi đăng.|{{ locNote }} Applies to new posts. You can still change it for each post.|{{ locNote }} Pour les nouvelles publications. Modifiable à chaque fois.|{{ locNote }} Se aplica a publicaciones nuevas. Puedes cambiarlo en cada una.|{{ locNote }} 适用于新帖子，发布时仍可单独更改。|{{ locNote }} ใช้กับโพสต์ใหม่ และยังเปลี่ยนได้ในแต่ละโพสต์|{{ locNote }} Berlaku untuk postingan baru. Masih bisa diubah per postingan.
+Ai có thể nhắn tin cho bạn|Who can message you|Qui peut vous écrire|Quién puede escribirte|谁可以给你发消息|ใครส่งข้อความหาคุณได้|Siapa yang bisa mengirimi Anda pesan
+Nhắn tin|Message|Message|Mensaje|发消息|ส่งข้อความ|Kirim pesan
+Tạo tài khoản|Create account|Créer un compte|Crear cuenta|创建账号|สร้างบัญชี|Buat akun
+Tên hiển thị|Display name|Nom affiché|Nombre visible|显示名称|ชื่อที่แสดง|Nama tampilan
+Tên bạn muốn mọi người thấy|The name others will see|Le nom visible par tous|El nombre que verán todos|大家看到的名字|ชื่อที่อยากให้คนอื่นเห็น|Nama yang ingin dilihat orang
+Ít nhất 8 ký tự|At least 8 characters|Au moins 8 caractères|Al menos 8 caracteres|至少 8 个字符|อย่างน้อย 8 ตัวอักษร|Minimal 8 karakter
+Nhập lại mật khẩu|Re-enter password|Confirmez le mot de passe|Repite la contraseña|再次输入密码|กรอกรหัสผ่านอีกครั้ง|Ulangi kata sandi
+Từ 8 ký tự|8+ characters|8 caractères min.|8+ caracteres|8 位以上|8 ตัวขึ้นไป|8+ karakter
+Có chữ và số|Letters and numbers|Lettres et chiffres|Letras y números|含字母和数字|มีตัวอักษรและตัวเลข|Huruf dan angka
+Mật khẩu khớp|Passwords match|Mots de passe identiques|Las contraseñas coinciden|两次密码一致|รหัสผ่านตรงกัน|Kata sandi cocok
+Tôi đồng ý với Điều khoản sử dụng và Chính sách quyền riêng tư của SnapBite.|I agree to SnapBite's Terms of use and Privacy policy.|J'accepte les Conditions d'utilisation et la Politique de confidentialité de SnapBite.|Acepto los Términos de uso y la Política de privacidad de SnapBite.|我同意 SnapBite 的使用条款和隐私政策。|ฉันยอมรับข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัวของ SnapBite|Saya menyetujui Ketentuan penggunaan dan Kebijakan privasi SnapBite.
+Đã có tài khoản?|Already have an account?|Déjà un compte ?|¿Ya tienes cuenta?|已有账号？|มีบัญชีแล้ว?|Sudah punya akun?
+Vì sao bạn báo cáo bài này? Người đăng sẽ không biết ai báo cáo.|Why are you reporting this post? The author won't know who reported it.|Pourquoi signalez-vous cette publication ? L'auteur ne saura pas qui l'a fait.|¿Por qué denuncias esta publicación? El autor no sabrá quién lo hizo.|为什么举报这条帖子？发布者不会知道是谁举报的。|ทำไมคุณจึงรายงานโพสต์นี้ ผู้โพสต์จะไม่รู้ว่าใครรายงาน|Mengapa Anda melaporkan postingan ini? Pengunggah tidak akan tahu siapa pelapornya.
+Lý do: {{ chosen }}. Chúng tôi sẽ xem xét trong 24 giờ và ẩn bài này khỏi bảng tin của bạn.|Reason: {{ chosen }}. We'll review it within 24 hours and hide this post from your feed.|Motif : {{ chosen }}. Examen sous 24 heures ; la publication est masquée de votre fil.|Motivo: {{ chosen }}. Lo revisaremos en 24 horas y ocultaremos la publicación de tu inicio.|原因：{{ chosen }}。我们将在 24 小时内审核，并从你的动态中隐藏该帖。|เหตุผล: {{ chosen }} เราจะตรวจสอบภายใน 24 ชั่วโมง และซ่อนโพสต์นี้จากฟีดของคุณ|Alasan: {{ chosen }}. Kami akan meninjau dalam 24 jam dan menyembunyikan postingan ini dari beranda Anda.
+Về bảng tin|Back to feed|Retour au fil|Volver al inicio|返回动态|กลับไปที่ฟีด|Kembali ke beranda
+Đặt lại mật khẩu|Reset password|Réinitialiser le mot de passe|Restablecer contraseña|重置密码|ตั้งรหัสผ่านใหม่|Atur ulang kata sandi
+Mã gồm 6 số đã gửi qua SMS hoặc email của bạn.|A 6-digit code was sent to you by SMS or email.|Un code à 6 chiffres a été envoyé par SMS ou e-mail.|Enviamos un código de 6 dígitos por SMS o correo.|6 位验证码已通过短信或邮件发送给你。|ส่งรหัส 6 หลักทาง SMS หรืออีเมลแล้ว|Kode 6 digit telah dikirim lewat SMS atau email.
+Mật khẩu mới|New password|Nouveau mot de passe|Nueva contraseña|新密码|รหัสผ่านใหม่|Kata sandi baru
+Nhập lại mật khẩu mới|Re-enter new password|Confirmez le nouveau mot de passe|Repite la nueva contraseña|再次输入新密码|กรอกรหัสผ่านใหม่อีกครั้ง|Ulangi kata sandi baru
+{{ total }} món|Dishes: {{ total }}|Plats : {{ total }}|Platos: {{ total }}|{{ total }} 道菜|{{ total }} เมนู|{{ total }} hidangan
+Lọc món đã lưu|Filter saved dishes|Filtrer les plats enregistrés|Filtrar platos guardados|筛选收藏|กรองเมนูที่บันทึก|Filter hidangan tersimpan
+Tất cả · {{ total }}|All · {{ total }}|Tout · {{ total }}|Todo · {{ total }}|全部 · {{ total }}|ทั้งหมด · {{ total }}|Semua · {{ total }}
+Muốn thử · {{ wantCount }}|To try · {{ wantCount }}|À tester · {{ wantCount }}|Por probar · {{ wantCount }}|想吃 · {{ wantCount }}|อยากลอง · {{ wantCount }}|Mau coba · {{ wantCount }}
+Địa điểm · {{ placeCount }}|Places · {{ placeCount }}|Lieux · {{ placeCount }}|Lugares · {{ placeCount }}|地点 · {{ placeCount }}|สถานที่ · {{ placeCount }}|Tempat · {{ placeCount }}
+{{ t.by }} đăng|Posted by {{ t.by }}|Publié par {{ t.by }}|Publicado por {{ t.by }}|{{ t.by }} 发布|โพสต์โดย {{ t.by }}|Diposting {{ t.by }}
+Bỏ lưu {{ t.name }}|Unsave {{ t.name }}|Retirer {{ t.name }}|Quitar {{ t.name }} de guardados|取消收藏 {{ t.name }}|เลิกบันทึก {{ t.name }}|Hapus simpanan {{ t.name }}
+Chưa có món nào|No dishes yet|Aucun plat|Aún no hay platos|还没有美食|ยังไม่มีเมนู|Belum ada hidangan
+Bấm biểu tượng lưu dưới bài đăng để giữ món bạn muốn thử.|Tap the save icon under a post to keep dishes you want to try.|Touchez l'icône d'enregistrement pour garder les plats à tester.|Toca el icono de guardar para conservar platos que quieras probar.|点按帖子下方的收藏图标，保存想吃的菜。|แตะไอคอนบันทึกใต้โพสต์เพื่อเก็บเมนูที่อยากลอง|Ketuk ikon simpan di bawah postingan untuk hidangan yang ingin dicoba.
+Tìm món, quán hoặc người|Search dishes, venues or people|Plats, lieux ou personnes|Platos, locales o personas|搜索菜品、店铺或用户|ค้นหาเมนู ร้าน หรือผู้คน|Cari hidangan, tempat, atau orang
+Tìm món|Search dishes|Chercher un plat|Buscar platos|搜索美食|ค้นหาเมนู|Cari hidangan
+Xem bản đồ|View map|Voir la carte|Ver mapa|查看地图|ดูแผนที่|Lihat peta
+Gần tôi|Near me|Près de moi|Cerca de mí|我附近|ใกล้ฉัน|Dekat saya
+Điểm 8+|Score 8+|Note 8+|Nota 8+|8 分以上|คะแนน 8+|Skor 8+
+Khoảng cách tối đa quanh bạn, km|Maximum distance around you, km|Rayon maximal autour de vous, km|Distancia máxima a tu alrededor, km|周边最大距离（公里）|ระยะสูงสุดรอบตัวคุณ (กม.)|Jarak maksimum di sekitar Anda, km
+Món quanh bạn|Dishes near you|Plats près de vous|Platos cerca de ti|你附近的美食|เมนูใกล้คุณ|Hidangan di dekat Anda
+Xóa nội dung tìm|Clear search|Effacer la recherche|Borrar búsqueda|清除搜索内容|ล้างคำค้นหา|Hapus pencarian
+Loại kết quả|Result type|Type de résultat|Tipo de resultado|结果类型|ประเภทผลลัพธ์|Jenis hasil
+Món|Dishes|Plats|Platos|菜品|เมนู|Hidangan
+Quán|Venues|Lieux|Locales|店铺|ร้าน|Tempat
+Người|People|Personnes|Personas|用户|ผู้คน|Orang
+Tìm gần đây|Recent searches|Recherches récentes|Búsquedas recientes|最近搜索|ค้นหาล่าสุด|Pencarian terakhir
+Tài khoản|Account|Compte|Cuenta|账号|บัญชี|Akun
+Thông báo và quyền|Notifications and permissions|Notifications et accès|Notificaciones y permisos|通知与权限|การแจ้งเตือนและสิทธิ์|Notifikasi dan izin
+Thông báo đẩy|Push notifications|Notifications push|Notificaciones push|推送通知|การแจ้งเตือนแบบพุช|Notifikasi push
+Chọn loại thông báo|Notification types|Types de notifications|Tipos de notificación|选择通知类型|เลือกประเภทการแจ้งเตือน|Pilih jenis notifikasi
+Vị trí|Location|Position|Ubicación|位置|ตำแหน่ง|Lokasi
+Camera|Camera|Caméra|Cámara|相机|กล้อง|Kamera
+Hỗ trợ|Support|Assistance|Soporte|支持|การสนับสนุน|Dukungan
+Trợ giúp và điều khoản|Help and terms|Aide et conditions|Ayuda y términos|帮助与条款|ความช่วยเหลือและข้อกำหนด|Bantuan dan ketentuan
+Gửi cho|Send to|Envoyer à|Enviar a|发送给|ส่งถึง|Kirim ke
+Đóng|Close|Fermer|Cerrar|关闭|ปิด|Tutup
+Theo dõi ai đó để gửi món cho họ.|Follow someone to send them dishes.|Suivez quelqu'un pour lui envoyer des plats.|Sigue a alguien para enviarle platos.|关注某人后即可发美食给他。|ติดตามใครสักคนเพื่อส่งเมนูให้|Ikuti seseorang untuk mengirim hidangan.
+Chia sẻ ra ngoài app|Share outside the app|Partager hors de l'app|Compartir fuera de la app|分享到应用外|แชร์ออกนอกแอป|Bagikan ke luar aplikasi
+Chào mừng đến SnapBite|Welcome to SnapBite|Bienvenue sur SnapBite|Te damos la bienvenida a SnapBite|欢迎使用 SnapBite|ยินดีต้อนรับสู่ SnapBite|Selamat datang di SnapBite
+Xem món thật, chụp tại chỗ, chấm điểm thật.|Real food, shot on the spot, honestly rated.|De vrais plats, photographiés sur place, notés sincèrement.|Comida real, fotografiada al momento, con notas sinceras.|真实美食，现场拍摄，真实评分。|อาหารจริง ถ่ายตรงนั้น ให้คะแนนจริง|Makanan asli, difoto di tempat, dinilai jujur.
+Ảnh chụp trực tiếp|Live photos|Photos en direct|Fotos en directo|现场拍摄|ภาพถ่ายสด|Foto langsung
+Không dùng ảnh có sẵn.|No library photos.|Aucune photo importée.|Nada de fotos guardadas.|不使用现成照片。|ไม่ใช้รูปที่มีอยู่แล้ว|Tanpa foto lama.
+Chấm từng món|Rate each dish|Chaque plat noté|Puntúa cada plato|逐道评分|ให้คะแนนทีละเมนู|Nilai tiap hidangan
+Điểm từ 1.0 đến 10.0.|Scores from 1.0 to 10.0.|Notes de 1.0 à 10.0.|Notas de 1.0 a 10.0.|评分 1.0 到 10.0。|คะแนน 1.0 ถึง 10.0|Skor 1.0 sampai 10.0.
+Tìm quanh bạn|Find nearby|Autour de vous|Busca cerca|发现周边|ค้นหารอบตัว|Cari di sekitar
+Khám phá món ngon trên bản đồ.|Discover great food on the map.|Découvrez de bons plats sur la carte.|Descubre comida rica en el mapa.|在地图上发现好吃的。|ค้นหาของอร่อยบนแผนที่|Temukan makanan enak di peta.
+Khám phá ngay|Start exploring|Explorer|Explorar ahora|立即发现|เริ่มสำรวจ|Jelajahi sekarang
+Đăng nhập hoặc tạo tài khoản|Sign in or create account|Connexion ou inscription|Entrar o crear cuenta|登录或注册|เข้าสู่ระบบหรือสมัคร|Masuk atau buat akun
+Đã hiểu|Got it|Compris|Entendido|知道了|เข้าใจแล้ว|Mengerti
+Phóng to ảnh|Zoom photo|Zoomer la photo|Ampliar foto|缩放照片|ซูมรูป|Perbesar foto
+Kéo để di chuyển, chụm hai ngón để phóng to.|Drag to move, pinch to zoom.|Faites glisser pour déplacer, pincez pour zoomer.|Arrastra para mover, pellizca para ampliar.|拖动可移动，双指缩放。|ลากเพื่อเลื่อน ใช้สองนิ้วเพื่อซูม|Geser untuk memindah, cubit untuk memperbesar.
+Phóng to|Zoom in|Zoomer|Acercar|放大|ซูมเข้า|Perbesar
+Thu nhỏ|Zoom out|Dézoomer|Alejar|缩小|ซูมออก|Perkecil
+Tìm nước hoặc mã vùng|Search country or code|Chercher un pays ou un indicatif|Buscar país o prefijo|搜索国家或代码|ค้นหาประเทศหรือรหัส|Cari negara atau kode
+Tìm nước hoặc mã (+81)|Country or code (+81)|Pays ou indicatif (+81)|País o prefijo (+81)|国家或代码（+81）|ประเทศหรือรหัส (+81)|Negara atau kode (+81)
+Có lỗi xảy ra.|Something went wrong.|Une erreur s'est produite.|Se ha producido un error.|出错了。|เกิดข้อผิดพลาด|Terjadi kesalahan.
+Tin nhắn mới từ {name}|New message from {name}|Nouveau message de {name}|Nuevo mensaje de {name}|{name} 发来新消息|ข้อความใหม่จาก {name}|Pesan baru dari {name}
+Gợi ý gần bạn: {name}|Near you: {name}|Près de vous : {name}|Cerca de ti: {name}|附近推荐：{name}|แนะนำใกล้คุณ: {name}|Di dekat Anda: {name}
+Bạn đang mở trong khung xem trước, khung này chặn camera. Hãy tải file về rồi mở bằng Chrome hoặc Safari, hoặc đưa lên hosting https.|You're in a preview frame that blocks the camera. Download the file and open it in Chrome or Safari, or host it over https.|Cet aperçu bloque la caméra. Téléchargez le fichier et ouvrez-le dans Chrome ou Safari, ou hébergez-le en https.|Esta vista previa bloquea la cámara. Descarga el archivo y ábrelo en Chrome o Safari, o publícalo con https.|当前预览框屏蔽了相机。请下载文件用 Chrome 或 Safari 打开，或部署到 https。|กรอบตัวอย่างนี้บล็อกกล้อง ดาวน์โหลดไฟล์แล้วเปิดด้วย Chrome หรือ Safari หรือขึ้นโฮสต์แบบ https|Bingkai pratinjau ini memblokir kamera. Unduh file lalu buka di Chrome atau Safari, atau hosting dengan https.
+Muốn xem trực tiếp trong app cần địa chỉ https; địa chỉ này đang bị trình duyệt chặn camera.|Live preview needs an https address; the browser is blocking the camera here.|L'aperçu en direct exige une adresse https ; le navigateur bloque la caméra ici.|La vista en directo necesita https; el navegador bloquea la cámara aquí.|应用内实时预览需要 https 地址；浏览器在此地址屏蔽了相机。|การดูภาพสดในแอปต้องใช้ที่อยู่ https เบราว์เซอร์บล็อกกล้องที่ที่อยู่นี้|Pratinjau langsung memerlukan alamat https; browser memblokir kamera di sini.
+Bạn hoặc trình duyệt đang chặn quyền camera. Bấm biểu tượng ổ khóa cạnh địa chỉ trang, cho phép Camera, rồi thử lại.|Camera access is blocked. Tap the lock icon next to the address, allow Camera, then try again.|L'accès à la caméra est bloqué. Touchez le cadenas près de l'adresse, autorisez la caméra puis réessayez.|El acceso a la cámara está bloqueado. Toca el candado junto a la dirección, permite la cámara y reintenta.|相机权限被屏蔽。点按地址栏旁的锁形图标，允许相机后重试。|การใช้กล้องถูกบล็อก แตะไอคอนแม่กุญแจข้างที่อยู่ อนุญาตกล้อง แล้วลองใหม่|Akses kamera diblokir. Ketuk ikon gembok di sebelah alamat, izinkan Kamera, lalu coba lagi.
+Không tìm thấy camera trên thiết bị này.|No camera found on this device.|Aucune caméra sur cet appareil.|No se encontró cámara en este dispositivo.|此设备上未找到相机。|ไม่พบกล้องในอุปกรณ์นี้|Kamera tidak ditemukan di perangkat ini.
+Camera đang được ứng dụng khác sử dụng. Hãy đóng ứng dụng đó rồi thử lại.|Another app is using the camera. Close it and try again.|Une autre application utilise la caméra. Fermez-la puis réessayez.|Otra app está usando la cámara. Ciérrala y reintenta.|其他应用正在使用相机，请关闭后重试。|แอปอื่นกำลังใช้กล้อง ปิดแอปนั้นแล้วลองใหม่|Aplikasi lain sedang memakai kamera. Tutup lalu coba lagi.
+Muốn xem trực tiếp trong app, hãy mở bằng Safari hoặc Chrome từ một địa chỉ https.|For live preview, open this in Safari or Chrome from an https address.|Pour l'aperçu en direct, ouvrez via Safari ou Chrome depuis une adresse https.|Para ver en directo, ábrelo en Safari o Chrome desde una dirección https.|要实时预览，请用 Safari 或 Chrome 打开 https 地址。|หากต้องการดูภาพสด ให้เปิดด้วย Safari หรือ Chrome จากที่อยู่ https|Untuk pratinjau langsung, buka di Safari atau Chrome dari alamat https.
+Chỉ nhận ảnh vừa chụp, không dùng ảnh cũ.|Only a photo taken just now is accepted, not an old one.|Seule une photo prise à l'instant est acceptée.|Solo se admite una foto recién tomada.|只接受刚刚拍摄的照片。|รับเฉพาะรูปที่เพิ่งถ่าย ไม่ใช้รูปเก่า|Hanya foto yang baru diambil, bukan foto lama.
+Không đọc được ảnh vừa chụp.|Couldn't read the photo.|Impossible de lire la photo.|No se pudo leer la foto.|无法读取照片。|อ่านรูปที่ถ่ายไม่ได้|Foto tidak bisa dibaca.
+Chỉ đăng ảnh chụp bằng camera trong SnapBite.|Only post photos taken with the camera in SnapBite.|Publiez uniquement des photos prises avec la caméra dans SnapBite.|Publica solo fotos tomadas con la cámara en SnapBite.|只能发布在 SnapBite 内用相机拍摄的照片。|โพสต์ได้เฉพาะรูปที่ถ่ายด้วยกล้องใน SnapBite|Hanya posting foto yang diambil dengan kamera di SnapBite.
+Điểm 1.0 đến 10.0 là của món bạn vừa ăn. Món được mời hoặc tài trợ phải khai báo.|The 1.0–10.0 score is for the dish you just ate. Invited or sponsored dishes must be declared.|La note de 1.0 à 10.0 porte sur le plat mangé. Les invitations et parrainages doivent être signalés.|La nota de 1.0 a 10.0 es del plato que comiste. Las invitaciones o patrocinios deben declararse.|1.0–10.0 分针对你刚吃的菜。受邀或赞助内容必须申明。|คะแนน 1.0–10.0 เป็นของเมนูที่เพิ่งกิน เมนูที่ได้รับเชิญหรือสนับสนุนต้องแจ้ง|Skor 1.0–10.0 untuk hidangan yang baru dimakan. Undangan atau sponsor wajib dicantumkan.
+Không quấy rối, spam hay đăng nội dung phản cảm.|No harassment, spam or offensive content.|Pas de harcèlement, de spam ni de contenu choquant.|Prohibido el acoso, el spam y el contenido ofensivo.|禁止骚扰、垃圾信息和不当内容。|ห้ามคุกคาม สแปม หรือเนื้อหาไม่เหมาะสม|Dilarang melecehkan, spam, atau konten tidak pantas.
+Bạn có thể sửa, xóa bài hoặc xóa tài khoản bất cứ lúc nào.|You can edit or delete posts, or delete your account, at any time.|Vous pouvez modifier ou supprimer vos publications, ou votre compte, à tout moment.|Puedes editar o borrar publicaciones, o tu cuenta, cuando quieras.|你可以随时修改、删除帖子或删除账号。|คุณแก้ไข ลบโพสต์ หรือลบบัญชีได้ทุกเมื่อ|Anda bisa mengedit, menghapus postingan, atau menghapus akun kapan saja.
+Vị trí chỉ được dùng khi bạn cho phép; bạn chọn hiện tên, khu vực hoặc ẩn.|Location is used only when you allow it; you choose to show the name, the area, or hide it.|La position n'est utilisée qu'avec votre accord ; vous affichez le nom, le quartier, ou rien.|La ubicación solo se usa si la permites; eliges mostrar nombre, zona u ocultarla.|仅在你允许时使用位置；可选择显示名称、区域或隐藏。|ใช้ตำแหน่งเมื่อคุณอนุญาตเท่านั้น และเลือกแสดงชื่อ พื้นที่ หรือซ่อนได้|Lokasi dipakai hanya jika Anda izinkan; Anda memilih menampilkan nama, area, atau menyembunyikan.
+Camera chỉ dùng để chụp ảnh trong ứng dụng.|The camera is only used to take photos in the app.|La caméra sert uniquement à photographier dans l'application.|La cámara solo se usa para hacer fotos en la app.|相机仅用于在应用内拍照。|กล้องใช้เพื่อถ่ายรูปในแอปเท่านั้น|Kamera hanya dipakai untuk memotret di aplikasi.
+Bạn có thể chặn người dùng, báo cáo nội dung và xóa tài khoản trong Cài đặt.|You can block users, report content and delete your account in Settings.|Vous pouvez bloquer, signaler et supprimer votre compte dans les Réglages.|En Ajustes puedes bloquear usuarios, denunciar contenido y eliminar tu cuenta.|可在“设置”中屏蔽用户、举报内容和删除账号。|คุณบล็อกผู้ใช้ รายงานเนื้อหา และลบบัญชีได้ในการตั้งค่า|Anda bisa memblokir pengguna, melaporkan konten, dan menghapus akun di Pengaturan.
+Mã xác thực của bạn|Your verification code|Votre code de vérification|Tu código de verificación|你的验证码|รหัสยืนยันของคุณ|Kode verifikasi Anda
+hiện ở đây vì app chưa có máy chủ gửi SMS hoặc email.|shown here because the app has no SMS or email server yet.|affiché ici car l'app n'a pas encore de serveur SMS ou e-mail.|se muestra aquí porque la app aún no tiene servidor de SMS o correo.|因应用尚无短信或邮件服务器，故显示在此。|แสดงที่นี่เพราะแอปยังไม่มีเซิร์ฟเวอร์ส่ง SMS หรืออีเมล|ditampilkan di sini karena aplikasi belum punya server SMS atau email.
+Cắt ảnh đại diện|Crop profile photo|Recadrer la photo de profil|Recortar foto de perfil|裁剪头像|ครอบตัดรูปโปรไฟล์|Potong foto profil
+Cắt ảnh bìa|Crop cover photo|Recadrer la couverture|Recortar portada|裁剪封面|ครอบตัดรูปปก|Potong foto sampul
+Không đọc được ảnh này, hãy chọn ảnh JPG hoặc PNG.|Couldn't read this image; choose a JPG or PNG.|Image illisible ; choisissez un JPG ou PNG.|No se pudo leer la imagen; elige JPG o PNG.|无法读取此图片，请选择 JPG 或 PNG。|อ่านรูปนี้ไม่ได้ โปรดเลือก JPG หรือ PNG|Gambar tidak bisa dibaca, pilih JPG atau PNG.
+Đã sao chép liên kết|Link copied|Lien copié|Enlace copiado|链接已复制|คัดลอกลิงก์แล้ว|Tautan disalin
+Bài này không ghim vị trí|This post has no pinned location|Aucun lieu épinglé|Sin ubicación fijada|此帖未标记位置|โพสต์นี้ไม่ได้ปักหมุดตำแหน่ง|Postingan ini tidak berlokasi
+Google từ chối API key. Kiểm tra lại key và thanh toán.|Google rejected the API key. Check the key and billing.|Google a refusé la clé API. Vérifiez la clé et la facturation.|Google rechazó la clave API. Revisa la clave y la facturación.|Google 拒绝了 API 密钥，请检查密钥和结算。|Google ปฏิเสธ API key ตรวจสอบคีย์และการชำระเงิน|Google menolak API key. Periksa key dan penagihan.
+Không tải được Google Maps.|Couldn't load Google Maps.|Impossible de charger Google Maps.|No se pudo cargar Google Maps.|无法加载 Google 地图。|โหลด Google Maps ไม่ได้|Google Maps gagal dimuat.
+Vị trí của bạn|Your location|Votre position|Tu ubicación|你的位置|ตำแหน่งของคุณ|Lokasi Anda
+Không tìm thấy "{q}" trên bản đồ|Couldn't find "{q}" on the map|« {q} » introuvable sur la carte|No se encontró "{q}" en el mapa|地图上找不到“{q}”|ไม่พบ "{q}" บนแผนที่|"{q}" tidak ditemukan di peta
+Không tìm được địa điểm lúc này.|Can't search places right now.|Recherche de lieux indisponible.|Ahora no se pueden buscar lugares.|暂时无法搜索地点。|ขณะนี้ค้นหาสถานที่ไม่ได้|Pencarian tempat belum tersedia.
+Không tìm thấy.|Nothing found.|Aucun résultat.|Sin resultados.|未找到。|ไม่พบ|Tidak ditemukan.
+Tệ|Bad|Mauvais|Malo|难吃|แย่|Buruk
+Tạm|Meh|Moyen|Regular|一般|พอใช้|Biasa
+Ổn|Okay|Correct|Pasable|还行|โอเค|Lumayan
+Ngon|Tasty|Bon|Rico|好吃|อร่อย|Enak
+Tuyệt|Superb|Excellent|Genial|绝了|ยอดเยี่ยม|Mantap
+Vừa xong|Just now|À l'instant|Ahora|刚刚|เมื่อครู่|Baru saja
+{n} phút|{n}m|{n} min|{n} min|{n}分钟|{n} นาที|{n} mnt
+{n} giờ|{n}h|{n} h|{n} h|{n}小时|{n} ชม.|{n} jam
+{n} ngày|{n}d|{n} j|{n} d|{n}天|{n} วัน|{n} hr
+Vị trí đã ghim|Pinned location|Lieu épinglé|Ubicación fijada|标记的位置|ตำแหน่งที่ปักหมุด|Lokasi ditandai
+Máy chủ báo lỗi ({code}).|Server error ({code}).|Erreur du serveur ({code}).|Error del servidor ({code}).|服务器错误（{code}）。|เซิร์ฟเวอร์ผิดพลาด ({code})|Kesalahan server ({code}).
+Không kết nối được máy chủ.|Couldn't reach the server.|Serveur injoignable.|No se pudo conectar con el servidor.|无法连接服务器。|เชื่อมต่อเซิร์ฟเวอร์ไม่ได้|Tidak bisa terhubung ke server.
+Bạn cần đăng nhập.|You need to sign in.|Connexion requise.|Debes iniciar sesión.|请先登录。|คุณต้องเข้าสู่ระบบ|Anda perlu masuk.
+Hãy mở ứng dụng qua https hoặc localhost.|Open the app over https or localhost.|Ouvrez l'app via https ou localhost.|Abre la app por https o localhost.|请通过 https 或 localhost 打开应用。|โปรดเปิดแอปผ่าน https หรือ localhost|Buka aplikasi lewat https atau localhost.
+Không tìm thấy người dùng.|User not found.|Utilisateur introuvable.|Usuario no encontrado.|找不到该用户。|ไม่พบผู้ใช้|Pengguna tidak ditemukan.
+Tài khoản này đã đăng ký. Hãy đăng nhập.|This account already exists. Please sign in.|Ce compte existe déjà. Connectez-vous.|Esta cuenta ya existe. Inicia sesión.|该账号已注册，请登录。|บัญชีนี้ลงทะเบียนแล้ว โปรดเข้าสู่ระบบ|Akun ini sudah terdaftar. Silakan masuk.
+Phiên đăng ký đã hết. Hãy đăng ký lại.|Sign-up session expired. Please register again.|Inscription expirée. Recommencez.|El registro caducó. Regístrate de nuevo.|注册会话已过期，请重新注册。|เซสชันสมัครหมดอายุ โปรดสมัครใหม่|Sesi pendaftaran berakhir. Daftar lagi.
+Mã chưa đúng.|Wrong code.|Code incorrect.|Código incorrecto.|验证码错误。|รหัสไม่ถูกต้อง|Kode salah.
+Thông tin đăng nhập chưa đúng.|Incorrect sign-in details.|Identifiants incorrects.|Datos de acceso incorrectos.|登录信息不正确。|ข้อมูลเข้าสู่ระบบไม่ถูกต้อง|Data masuk salah.
+Không tìm thấy tài khoản này.|Account not found.|Compte introuvable.|Cuenta no encontrada.|找不到该账号。|ไม่พบบัญชีนี้|Akun tidak ditemukan.
+Mã chưa đúng hoặc đã hết hạn.|Wrong or expired code.|Code incorrect ou expiré.|Código incorrecto o caducado.|验证码错误或已过期。|รหัสไม่ถูกต้องหรือหมดอายุ|Kode salah atau kedaluwarsa.
+ID này đã có người dùng.|That ID is taken.|Cet identifiant est déjà pris.|Ese ID ya está en uso.|该 ID 已被使用。|ID นี้มีผู้ใช้แล้ว|ID ini sudah dipakai.
+Bài đăng không còn tồn tại.|This post no longer exists.|Cette publication n'existe plus.|Esta publicación ya no existe.|帖子已不存在。|โพสต์นี้ไม่มีแล้ว|Postingan ini sudah tidak ada.
+Hãy chụp ít nhất 1 ảnh.|Take at least 1 photo.|Prenez au moins 1 photo.|Haz al menos 1 foto.|请至少拍 1 张照片。|ถ่ายอย่างน้อย 1 รูป|Ambil minimal 1 foto.
+Không sửa được bài này.|You can't edit this post.|Modification impossible.|No puedes editar esta publicación.|无法修改此帖。|แก้ไขโพสต์นี้ไม่ได้|Postingan ini tidak bisa diedit.
+Không xóa được bài này.|You can't delete this post.|Suppression impossible.|No puedes eliminar esta publicación.|无法删除此帖。|ลบโพสต์นี้ไม่ได้|Postingan ini tidak bisa dihapus.
+Đã gửi một món|Sent a dish|A envoyé un plat|Envió un plato|发来一道美食|ส่งเมนูให้|Mengirim hidangan
+Người này không nhận tin nhắn từ bạn.|This person doesn't accept messages from you.|Cette personne n'accepte pas vos messages.|Esta persona no acepta tus mensajes.|对方不接收你的消息。|คนนี้ไม่รับข้อความจากคุณ|Orang ini tidak menerima pesan dari Anda.
+Ẩn|Hide|Masquer|Ocultar|隐藏|ซ่อน|Sembunyikan
+Hiện|Show|Afficher|Mostrar|显示|แสดง|Tampilkan
+Hãy nhập đủ thông tin đăng nhập.|Enter your sign-in details.|Saisissez vos identifiants.|Introduce tus datos de acceso.|请填写完整的登录信息。|กรอกข้อมูลเข้าสู่ระบบให้ครบ|Lengkapi data masuk.
+Đủ 6 số. Bấm Xác nhận để tiếp tục.|6 digits entered. Tap Confirm to continue.|6 chiffres saisis. Touchez Confirmer.|6 dígitos completos. Pulsa Confirmar.|已输入 6 位，点按“确认”继续。|ครบ 6 หลักแล้ว กดยืนยันเพื่อดำเนินการต่อ|6 digit lengkap. Ketuk Konfirmasi.
+Còn {n} số nữa.|{n} more digits.|Encore {n} chiffres.|Faltan {n} dígitos.|还差 {n} 位。|อีก {n} หลัก|Kurang {n} digit.
+Đã gửi lại mã.|Code resent.|Code renvoyé.|Código reenviado.|验证码已重新发送。|ส่งรหัสอีกครั้งแล้ว|Kode dikirim ulang.
+Mã sẽ được gửi qua tin nhắn SMS.|The code will be sent by SMS.|Le code sera envoyé par SMS.|El código se enviará por SMS.|验证码将通过短信发送。|รหัสจะส่งทาง SMS|Kode akan dikirim lewat SMS.
+Mã sẽ được gửi tới email của bạn.|The code will be sent to your email.|Le code sera envoyé à votre e-mail.|El código se enviará a tu correo.|验证码将发送到你的邮箱。|รหัสจะส่งไปที่อีเมลของคุณ|Kode akan dikirim ke email Anda.
+Nhập số điện thoại gồm 9 đến 10 số.|Enter a 9–10 digit phone number.|Saisissez un numéro de 9 à 10 chiffres.|Introduce un número de 9 a 10 dígitos.|请输入 9 到 10 位手机号。|กรอกเบอร์โทร 9 ถึง 10 หลัก|Masukkan nomor 9–10 digit.
+Nhập địa chỉ email hợp lệ.|Enter a valid email address.|Saisissez un e-mail valide.|Introduce un correo válido.|请输入有效的邮箱。|กรอกอีเมลให้ถูกต้อง|Masukkan email yang valid.
+Đã đặt lại mật khẩu.|Password reset.|Mot de passe réinitialisé.|Contraseña restablecida.|密码已重置。|ตั้งรหัสผ่านใหม่แล้ว|Kata sandi diatur ulang.
+số điện thoại|phone number|numéro de téléphone|teléfono|手机号|เบอร์โทร|nomor telepon
+Đã xóa tài khoản|Account deleted|Compte supprimé|Cuenta eliminada|账号已删除|ลบบัญชีแล้ว|Akun dihapus
+Vì sao tôi không tải được ảnh từ thư viện?|Why can't I upload photos from my library?|Pourquoi ne puis-je pas importer de photos ?|¿Por qué no puedo subir fotos de la galería?|为什么不能上传相册照片？|ทำไมอัปโหลดรูปจากคลังไม่ได้|Mengapa tidak bisa mengunggah dari galeri?
+SnapBite chỉ nhận ảnh chụp trực tiếp từ camera để mọi món bạn thấy đều là món thật, đúng lúc.|SnapBite only accepts live camera photos so every dish you see is real and current.|SnapBite n'accepte que des photos prises en direct, pour des plats réels et actuels.|SnapBite solo admite fotos en directo, así cada plato que ves es real y actual.|SnapBite 只接受相机现场拍摄，让你看到的每道菜都真实、及时。|SnapBite รับเฉพาะรูปถ่ายสดจากกล้อง เพื่อให้ทุกเมนูที่คุณเห็นเป็นของจริง ณ ตอนนั้น|SnapBite hanya menerima foto langsung dari kamera agar setiap hidangan asli dan terkini.
+Có bắt buộc ghim vị trí không?|Do I have to pin a location?|Faut-il épingler un lieu ?|¿Es obligatorio fijar la ubicación?|必须标记位置吗？|จำเป็นต้องปักหมุดไหม|Apakah wajib menandai lokasi?
+Không. Bạn đăng bình thường. Nếu ghim, SnapBite lấy vị trí thiết bị của bạn làm nơi ăn món đó, nên quán vỉa hè hay chỗ không có tên đều ghim được.|No. Post as usual. If you pin, SnapBite takes your device location as where you ate, so street stalls and unnamed spots work too.|Non. Publiez normalement. Si vous épinglez, la position de l'appareil indique où vous avez mangé, même sur un stand sans nom.|No. Publica con normalidad. Si fijas, se usa la ubicación del dispositivo, así que sirven puestos y sitios sin nombre.|不用，照常发布即可。若标记，SnapBite 以设备位置作为用餐地点，路边摊和无名处都能标记。|ไม่จำเป็น โพสต์ได้ตามปกติ หากปักหมุด SnapBite ใช้ตำแหน่งอุปกรณ์เป็นที่ที่คุณกิน ร้านข้างทางหรือที่ไม่มีชื่อก็ปักได้|Tidak. Posting seperti biasa. Jika menandai, lokasi perangkat dipakai sebagai tempat makan, jadi lapak tanpa nama pun bisa.
+Điểm từ 1.0 đến 10.0 tính cho cái gì?|What does the 1.0–10.0 score rate?|Que note-t-on de 1.0 à 10.0 ?|¿Qué puntúa la nota de 1.0 a 10.0?|1.0 到 10.0 分评的是什么？|คะแนน 1.0 ถึง 10.0 ให้กับอะไร|Skor 1.0 sampai 10.0 menilai apa?
+Điểm thuộc về món bạn vừa ăn, không phải toàn bộ quán.|The score is for the dish you just ate, not the whole venue.|La note porte sur le plat, pas sur tout l'établissement.|La nota es del plato que comiste, no de todo el local.|分数针对你刚吃的菜，而不是整家店。|คะแนนเป็นของเมนูที่เพิ่งกิน ไม่ใช่ทั้งร้าน|Skor untuk hidangan yang baru dimakan, bukan seluruh tempat.
+Làm sao ẩn tên quán khỏi bài đăng?|How do I hide the venue name on a post?|Comment masquer le nom du lieu ?|¿Cómo oculto el nombre del local?|如何隐藏帖子中的店名？|จะซ่อนชื่อร้านในโพสต์ได้อย่างไร|Bagaimana menyembunyikan nama tempat?
+Khi đăng, chọn Ghim vị trí rồi chọn Khu vực hoặc Ẩn. Bạn cũng đặt mặc định trong Quyền riêng tư.|When posting, choose Pin location, then Area or Hide. You can also set a default in Privacy.|À la publication, choisissez Épingler le lieu puis Quartier ou Masquer. Un réglage par défaut existe dans Confidentialité.|Al publicar, elige Fijar ubicación y luego Zona u Ocultar. También hay un valor por defecto en Privacidad.|发帖时选择“标记位置”，再选“区域”或“隐藏”。也可在“隐私”中设置默认值。|ตอนโพสต์ เลือกปักหมุดตำแหน่ง แล้วเลือกพื้นที่หรือซ่อน ตั้งค่าเริ่มต้นได้ในความเป็นส่วนตัว|Saat memposting, pilih Tandai lokasi lalu Area atau Sembunyikan. Anda juga bisa mengatur default di Privasi.
+Vẫn chưa có kết nối.|Still no connection.|Toujours pas de connexion.|Sigue sin conexión.|仍然没有网络。|ยังเชื่อมต่อไม่ได้|Masih belum terhubung.
+Bắt đầu|Get started|Commencer|Empezar|开始使用|เริ่มต้น|Mulai
+Mọi người thấy tên hoặc địa chỉ của vị trí bạn ghim.|People see the name or address of your pinned location.|Tout le monde voit le nom ou l'adresse du lieu épinglé.|Todos ven el nombre o la dirección del lugar fijado.|大家能看到你标记位置的名称或地址。|ทุกคนเห็นชื่อหรือที่อยู่ของตำแหน่งที่ปักหมุด|Orang melihat nama atau alamat lokasi yang Anda tandai.
+Mọi người chỉ thấy khu vực, không thấy tên hay địa chỉ.|People see only the area, not the name or address.|On ne voit que le quartier, ni nom ni adresse.|Solo se ve la zona, no el nombre ni la dirección.|大家只能看到区域，看不到名称和地址。|เห็นเพียงพื้นที่ ไม่เห็นชื่อหรือที่อยู่|Orang hanya melihat area, bukan nama atau alamat.
+Bài đăng không hiện địa điểm.|The post shows no location.|La publication n'affiche aucun lieu.|La publicación no muestra lugar.|帖子不显示位置。|โพสต์ไม่แสดงตำแหน่ง|Postingan tidak menampilkan lokasi.
+Tên / địa chỉ|Name / address|Nom / adresse|Nombre / dirección|名称/地址|ชื่อ / ที่อยู่|Nama / alamat
+Khu vực|Area|Quartier|Zona|区域|พื้นที่|Area
+Chạm để bật xem trước|Tap to start preview|Touchez pour l'aperçu|Toca para ver la imagen|点按开启预览|แตะเพื่อเปิดภาพตัวอย่าง|Ketuk untuk pratinjau
+Bấm nút tròn để mở camera của máy.|Tap the round button to open your device camera.|Touchez le bouton rond pour ouvrir la caméra de l'appareil.|Toca el botón redondo para abrir la cámara del dispositivo.|点按圆形按钮打开系统相机。|กดปุ่มกลมเพื่อเปิดกล้องของเครื่อง|Ketuk tombol bulat untuk membuka kamera perangkat.
+Xóa ảnh {n}|Remove photo {n}|Retirer la photo {n}|Quitar foto {n}|删除第 {n} 张|ลบรูป {n}|Hapus foto {n}
+Ảnh {n}|Photo {n}|Photo {n}|Foto {n}|照片 {n}|รูป {n}|Foto {n}
+Ô trống|Empty slot|Emplacement vide|Hueco vacío|空位|ช่องว่าง|Slot kosong
+Sẽ mở camera trước|Front camera will open|La caméra avant s'ouvrira|Se abrirá la cámara frontal|将打开前置摄像头|จะเปิดกล้องหน้า|Kamera depan akan dibuka
+Sẽ mở camera sau|Back camera will open|La caméra arrière s'ouvrira|Se abrirá la cámara trasera|将打开后置摄像头|จะเปิดกล้องหลัง|Kamera belakang akan dibuka
+Đã đủ {n} ảnh.|You already have {n} photos.|Vous avez déjà {n} photos.|Ya tienes {n} fotos.|已拍满 {n} 张。|ครบ {n} รูปแล้ว|Sudah {n} foto.
+Camera chưa sẵn sàng.|Camera isn't ready yet.|La caméra n'est pas prête.|La cámara aún no está lista.|相机尚未就绪。|กล้องยังไม่พร้อม|Kamera belum siap.
+Đến ảnh {n}|Go to photo {n}|Aller à la photo {n}|Ir a la foto {n}|查看第 {n} 张|ไปที่รูป {n}|Ke foto {n}
+Không đổi được ảnh của bài đã đăng.|Photos of a published post can't be changed.|Les photos publiées ne sont pas modifiables.|No se pueden cambiar las fotos ya publicadas.|已发布帖子的照片无法更换。|เปลี่ยนรูปของโพสต์ที่เผยแพร่แล้วไม่ได้|Foto postingan yang sudah terbit tidak bisa diganti.
+Ảnh bìa|Cover|Couverture|Portada|封面|รูปปก|Sampul
+Đặt làm bìa|Set as cover|En couverture|Usar de portada|设为封面|ตั้งเป็นปก|Jadikan sampul
+Đăng|Post|Publier|Publicar|发布|โพสต์|Posting
+Đã lưu thay đổi|Changes saved|Modifications enregistrées|Cambios guardados|修改已保存|บันทึกการแก้ไขแล้ว|Perubahan disimpan
+Tên khu vực (ví dụ: phường, quận)|Area name (e.g. ward, district)|Nom du quartier (ex. arrondissement)|Nombre de la zona (p. ej. barrio)|区域名称（如街道、区）|ชื่อพื้นที่ (เช่น แขวง เขต)|Nama area (mis. kelurahan, kecamatan)
+Tên khu vực|Area name|Nom du quartier|Nombre de la zona|区域名称|ชื่อพื้นที่|Nama area
+Lưu vị trí →|Save location →|Enregistrer le lieu →|Guardar ubicación →|保存位置 →|บันทึกตำแหน่ง →|Simpan lokasi →
+Tiếp tục →|Continue →|Continuer →|Continuar →|继续 →|ดำเนินการต่อ →|Lanjutkan →
+Đang định vị…|Locating…|Localisation…|Ubicando…|定位中…|กำลังระบุตำแหน่ง…|Mencari lokasi…
+Chưa có vị trí|No location yet|Pas encore de position|Sin ubicación|暂无位置|ยังไม่มีตำแหน่ง|Belum ada lokasi
+Đã cập nhật địa điểm|Location updated|Lieu mis à jour|Ubicación actualizada|位置已更新|อัปเดตตำแหน่งแล้ว|Lokasi diperbarui
+Hãy cho phép vị trí trong cài đặt trình duyệt.|Allow location in your browser settings.|Autorisez la position dans le navigateur.|Permite la ubicación en el navegador.|请在浏览器设置中允许定位。|โปรดอนุญาตตำแหน่งในการตั้งค่าเบราว์เซอร์|Izinkan lokasi di pengaturan browser.
+SnapBite chỉ nhận ảnh chụp trực tiếp, nên cần camera để bạn đăng món.|SnapBite only takes live photos, so it needs the camera to post a dish.|SnapBite n'accepte que des photos en direct : la caméra est nécessaire.|SnapBite solo admite fotos en directo, así que necesita la cámara.|SnapBite 只接受现场拍摄，发帖需要使用相机。|SnapBite รับเฉพาะรูปถ่ายสด จึงต้องใช้กล้องเพื่อโพสต์|SnapBite hanya menerima foto langsung, jadi perlu kamera untuk memposting.
+Vẫn chưa mở được camera.|Still can't open the camera.|Caméra toujours inaccessible.|Aún no se puede abrir la cámara.|仍无法打开相机。|ยังเปิดกล้องไม่ได้|Kamera masih belum bisa dibuka.
+{n} ảnh|Photos: {n}|Photos : {n}|Fotos: {n}|{n} 张照片|{n} รูป|{n} foto
+Đã ẩn|Hidden|Masqué|Oculto|已隐藏|ซ่อนแล้ว|Disembunyikan
+Không ghim|Not pinned|Non épinglé|Sin fijar|未标记|ไม่ปักหมุด|Tanpa lokasi
+Món của {name}|{name}'s dish|Plat de {name}|Plato de {name}|{name} 的美食|เมนูของ {name}|Hidangan {name}
+Hãy cho phép vị trí để lọc món quanh bạn.|Allow location to filter dishes around you.|Autorisez la position pour filtrer autour de vous.|Permite la ubicación para filtrar cerca de ti.|请允许定位以筛选周边美食。|อนุญาตตำแหน่งเพื่อกรองเมนูรอบตัว|Izinkan lokasi untuk menyaring hidangan di sekitar.
+Không có món phù hợp quanh bạn. Chạm để chỉnh bộ lọc.|No matching dishes near you. Tap to adjust filters.|Aucun plat près de vous. Touchez pour ajuster les filtres.|Nada cerca de ti. Toca para ajustar los filtros.|附近没有符合的美食，点按调整筛选。|ไม่มีเมนูที่ตรงใกล้คุณ แตะเพื่อปรับตัวกรอง|Tidak ada yang cocok di sekitar. Ketuk untuk ubah filter.
+Chưa có món nào được đăng.|No dishes posted yet.|Aucun plat publié.|Aún no se ha publicado nada.|还没有人发布美食。|ยังไม่มีการโพสต์เมนู|Belum ada hidangan diposting.
+Luôn tính theo vị trí thiết bị của bạn.|Always based on your device location.|Toujours selon la position de l'appareil.|Siempre según la ubicación del dispositivo.|始终以设备位置为准。|คำนวณจากตำแหน่งอุปกรณ์ของคุณเสมอ|Selalu berdasarkan lokasi perangkat.
+Tất cả|All|Tous|Todos|全部|ทั้งหมด|Semua
+{n} bài|Posts: {n}|Publications : {n}|Publicaciones: {n}|{n} 条帖子|{n} โพสต์|{n} postingan
+Không có kết quả cho "{q}"|No results for "{q}"|Aucun résultat pour « {q} »|Sin resultados para "{q}"|没有“{q}”的结果|ไม่มีผลลัพธ์สำหรับ "{q}"|Tidak ada hasil untuk "{q}"
+Chưa có dữ liệu|Nothing here yet|Pas encore de données|Aún no hay datos|暂无数据|ยังไม่มีข้อมูล|Belum ada data
+Thử từ khóa ngắn hơn.|Try a shorter keyword.|Essayez un mot plus court.|Prueba una palabra más corta.|试试更短的关键词。|ลองคำค้นที่สั้นลง|Coba kata kunci lebih pendek.
+Nhập từ khóa để tìm.|Type a keyword to search.|Saisissez un mot-clé.|Escribe para buscar.|输入关键词搜索。|พิมพ์คำค้นหา|Ketik kata kunci.
+Địa điểm đã ghim|Pinned place|Lieu épinglé|Lugar fijado|标记的地点|สถานที่ที่ปักหมุด|Tempat ditandai
+Chưa ghim vị trí|No pinned location|Pas de lieu épinglé|Sin ubicación fijada|未标记位置|ยังไม่ได้ปักหมุด|Belum ditandai
+Lưu địa điểm|Save place|Enregistrer le lieu|Guardar lugar|收藏地点|บันทึกสถานที่|Simpan tempat
+Đã lưu địa điểm, xem trong mục Đã lưu.|Place saved. Find it in Saved.|Lieu enregistré, voir Enregistrés.|Lugar guardado, míralo en Guardados.|地点已收藏，可在“收藏”中查看。|บันทึกสถานที่แล้ว ดูได้ในที่บันทึก|Tempat disimpan, lihat di Tersimpan.
+Đã bỏ lưu địa điểm.|Place removed from Saved.|Lieu retiré.|Lugar quitado.|已取消收藏地点。|เลิกบันทึกสถานที่แล้ว|Tempat dihapus dari simpanan.
+Hãy cho phép vị trí để xem món quanh bạn.|Allow location to see dishes around you.|Autorisez la position pour voir autour de vous.|Permite la ubicación para ver platos cerca.|请允许定位以查看周边美食。|อนุญาตตำแหน่งเพื่อดูเมนูรอบตัว|Izinkan lokasi untuk melihat hidangan di sekitar.
+Hãy cho phép vị trí để về chỗ của bạn.|Allow location to jump back to you.|Autorisez la position pour revenir à vous.|Permite la ubicación para volver a ti.|请允许定位以回到你的位置。|อนุญาตตำแหน่งเพื่อกลับมาที่คุณ|Izinkan lokasi untuk kembali ke posisi Anda.
+Chưa có bài SnapBite nào cho "{q}"|No SnapBite posts for "{q}"|Aucune publication pour « {q} »|Sin publicaciones para "{q}"|没有关于“{q}”的帖子|ไม่มีโพสต์สำหรับ "{q}"|Tidak ada postingan untuk "{q}"
+Chưa có bài nào ghim vị trí|No posts with a location yet|Aucune publication localisée|Aún no hay publicaciones con ubicación|还没有带位置的帖子|ยังไม่มีโพสต์ที่ปักหมุด|Belum ada postingan berlokasi
+{n} điểm|{n} points|note {n}|nota {n}|{n} 分|{n} คะแนน|skor {n}
+Muốn thử ✓|To try ✓|À tester ✓|Por probar ✓|想吃 ✓|อยากลอง ✓|Mau coba ✓
++ Muốn thử|+ To try|+ À tester|+ Por probar|+ 想吃|+ อยากลอง|+ Mau coba
+· Được tài trợ|· Sponsored|· Sponsorisé|· Patrocinado|· 赞助|· ได้รับสนับสนุน|· Bersponsor
+Không ghim địa điểm|No place pinned|Pas de lieu|Sin lugar fijado|未标记地点|ไม่ปักหมุดสถานที่|Tanpa tempat
+Không ghim vị trí|No location pinned|Pas de position|Sin ubicación|未标记位置|ไม่ปักหมุดตำแหน่ง|Tanpa lokasi
+Theo dõi|Follow|Suivre|Seguir|关注|ติดตาม|Ikuti
+Ảnh {n} trên {total}|Photo {n} of {total}|Photo {n} sur {total}|Foto {n} de {total}|第 {n} 张，共 {total} 张|รูป {n} จาก {total}|Foto {n} dari {total}
+Chưa có bài đăng nào|No posts yet|Aucune publication|Aún no hay publicaciones|还没有帖子|ยังไม่มีโพสต์|Belum ada postingan
+Chưa có bài từ người bạn theo dõi|No posts from people you follow|Rien de vos abonnements|Nada de quienes sigues|关注的人还没有发帖|ยังไม่มีโพสต์จากคนที่คุณติดตาม|Belum ada postingan dari yang Anda ikuti
+Bấm nút máy ảnh để đăng món đầu tiên.|Tap the camera button to post your first dish.|Touchez l'appareil photo pour publier votre premier plat.|Toca la cámara para publicar tu primer plato.|点按相机按钮发布第一道美食。|กดปุ่มกล้องเพื่อโพสต์เมนูแรก|Ketuk tombol kamera untuk memposting hidangan pertama.
+Đăng nhập để đăng món đầu tiên.|Sign in to post the first dish.|Connectez-vous pour publier le premier plat.|Inicia sesión para publicar el primer plato.|登录后发布第一道美食。|เข้าสู่ระบบเพื่อโพสต์เมนูแรก|Masuk untuk memposting hidangan pertama.
+Bài đăng không còn|Post unavailable|Publication indisponible|Publicación no disponible|帖子已不存在|ไม่มีโพสต์นี้แล้ว|Postingan tidak tersedia
+người này|this person|cette personne|esta persona|该用户|คนนี้|orang ini
+Đã ẩn bài này|Post hidden|Publication masquée|Publicación oculta|已隐藏此帖|ซ่อนโพสต์แล้ว|Postingan disembunyikan
+Đã xóa bài đăng|Post deleted|Publication supprimée|Publicación eliminada|帖子已删除|ลบโพสต์แล้ว|Postingan dihapus
+Đã chặn {name}|Blocked {name}|{name} bloqué|Has bloqueado a {name}|已屏蔽 {name}|บล็อก {name} แล้ว|{name} diblokir
+Ảnh không phải chụp trực tiếp|Not a live photo|Photo non prise en direct|La foto no es en directo|不是现场拍摄|ไม่ใช่รูปถ่ายสด|Bukan foto langsung
+Sai vị trí hoặc không ở quán|Wrong location or not at the venue|Mauvais lieu|Ubicación falsa|位置不符或不在店内|ตำแหน่งผิดหรือไม่ได้อยู่ที่ร้าน|Lokasi salah atau tidak di tempat
+Quảng cáo, quán mời không khai báo|Ad or undisclosed invitation|Publicité non déclarée|Publicidad no declarada|广告或未申明的邀请|โฆษณาหรือร้านเชิญที่ไม่แจ้ง|Iklan atau undangan tanpa keterangan
+Nội dung phản cảm hoặc quấy rối|Offensive or harassing content|Contenu choquant ou harcèlement|Contenido ofensivo o acoso|不当内容或骚扰|เนื้อหาไม่เหมาะสมหรือคุกคาม|Konten tidak pantas atau pelecehan
+Lý do khác|Other reason|Autre motif|Otro motivo|其他原因|เหตุผลอื่น|Alasan lain
+Spam hoặc quảng cáo|Spam or advertising|Spam ou publicité|Spam o publicidad|垃圾信息或广告|สแปมหรือโฆษณา|Spam atau iklan
+Xúc phạm, quấy rối|Insults or harassment|Insultes ou harcèlement|Insultos o acoso|辱骂或骚扰|ดูหมิ่นหรือคุกคาม|Hinaan atau pelecehan
+Nội dung phản cảm|Offensive content|Contenu choquant|Contenido ofensivo|不当内容|เนื้อหาไม่เหมาะสม|Konten tidak pantas
+Thông tin sai sự thật|False information|Fausses informations|Información falsa|虚假信息|ข้อมูลเท็จ|Informasi palsu
+· đã chỉnh sửa|· edited|· modifié|· editado|· 已编辑|· แก้ไขแล้ว|· diedit
+Đang chỉnh sửa|Editing|Modification de|Editando|正在编辑|กำลังแก้ไข|Mengedit
+Đang trả lời|Replying to|Réponse à|Respondiendo a|正在回复|กำลังตอบกลับ|Membalas
+bình luận của bạn|your comment|votre commentaire|tu comentario|你的评论|ความคิดเห็นของคุณ|komentar Anda
+Hãy nhập bình luận.|Enter a comment.|Écrivez un commentaire.|Escribe un comentario.|请输入评论。|โปรดพิมพ์ความคิดเห็น|Tulis komentar dulu.
+Đã đổi ảnh bìa|Cover photo updated|Couverture mise à jour|Portada actualizada|封面已更换|เปลี่ยนรูปปกแล้ว|Foto sampul diganti
+Đã đổi ảnh đại diện|Profile photo updated|Photo de profil mise à jour|Foto de perfil actualizada|头像已更换|เปลี่ยนรูปโปรไฟล์แล้ว|Foto profil diganti
+Bài đăng, {n} điểm|Post, score {n}|Publication, note {n}|Publicación, nota {n}|帖子，{n} 分|โพสต์ {n} คะแนน|Postingan, skor {n}
+Người này chưa đăng món nào.|This person hasn't posted any dish.|Cette personne n'a rien publié.|Esta persona aún no ha publicado.|对方还没有发布美食。|คนนี้ยังไม่ได้โพสต์เมนู|Orang ini belum memposting apa pun.
+Tên và ID cần ít nhất 2 ký tự.|Name and ID need at least 2 characters.|Nom et identifiant : 2 caractères minimum.|Nombre e ID: mínimo 2 caracteres.|名称和 ID 至少 2 个字符。|ชื่อและ ID ต้องมีอย่างน้อย 2 ตัวอักษร|Nama dan ID minimal 2 karakter.
+Đã lưu hồ sơ|Profile saved|Profil enregistré|Perfil guardado|资料已保存|บันทึกโปรไฟล์แล้ว|Profil disimpan
+Bạn|You|Vous|Tú|你|คุณ|Anda
+Tiếp tục ({n})|Continue ({n})|Continuer ({n})|Continuar ({n})|继续（{n}）|ต่อไป ({n})|Lanjut ({n})
+Bỏ qua|Skip|Passer|Omitir|跳过|ข้าม|Lewati
+Đã bỏ chặn {n} người.|Unblocked {n} people.|{n} personne(s) débloquée(s).|{n} desbloqueados.|已取消屏蔽 {n} 人。|ปลดบล็อกแล้ว {n} คน|{n} orang dibuka blokirnya.
+Người bị chặn không thể xem bài đăng hay nhắn tin cho bạn.|Blocked people can't see your posts or message you.|Les personnes bloquées ne peuvent ni voir vos publications ni vous écrire.|Los bloqueados no pueden ver tus publicaciones ni escribirte.|被屏蔽的人无法查看你的帖子或给你发消息。|คนที่ถูกบล็อกจะดูโพสต์หรือส่งข้อความหาคุณไม่ได้|Yang diblokir tidak bisa melihat postingan atau mengirimi Anda pesan.
+· Đã xem|· Seen|· Vu|· Visto|· 已读|· อ่านแล้ว|· Dilihat
+· Đã gửi|· Sent|· Envoyé|· Enviado|· 已发送|· ส่งแล้ว|· Terkirim
+Món ăn|Dish|Plat|Plato|美食|เมนูอาหาร|Hidangan
+Hãy nhập tin nhắn.|Type a message first.|Écrivez un message.|Escribe un mensaje.|请输入消息。|โปรดพิมพ์ข้อความ|Tulis pesan dulu.
+Gửi cho {n} người|Send to {n}|Envoyer à {n}|Enviar a {n}|发送给 {n} 人|ส่งให้ {n} คน|Kirim ke {n} orang
+Chọn người để gửi|Choose who to send to|Choisissez des destinataires|Elige a quién enviar|选择收件人|เลือกคนที่จะส่ง|Pilih penerima
+Đã gửi|Sent|Envoyé|Enviado|已发送|ส่งแล้ว|Terkirim
+đã thích bài của bạn|liked your post|a aimé votre publication|le gustó tu publicación|赞了你的帖子|ถูกใจโพสต์ของคุณ|menyukai postingan Anda
+bắt đầu theo dõi bạn|started following you|s'est abonné à vous|empezó a seguirte|关注了你|เริ่มติดตามคุณ|mulai mengikuti Anda
+đã lưu món của bạn|saved your dish|a enregistré votre plat|guardó tu plato|收藏了你的美食|บันทึกเมนูของคุณ|menyimpan hidangan Anda
+bình luận:|commented:|a commenté :|comentó:|评论：|คอมเมนต์:|berkomentar:
+Theo dõi lại|Follow back|Suivre en retour|Seguir también|回关|ติดตามกลับ|Ikuti balik
+Cho phép|Allowed|Autorisé|Permitido|已允许|อนุญาตแล้ว|Diizinkan
+Đã chặn|Blocked|Bloqué|Bloqueado|已屏蔽|ถูกบล็อก|Diblokir
+Chưa hỏi|Not asked|Non demandé|Sin preguntar|未询问|ยังไม่ได้ถาม|Belum ditanya
+Đã tắt thông báo đẩy.|Push notifications turned off.|Notifications désactivées.|Notificaciones desactivadas.|推送通知已关闭。|ปิดการแจ้งเตือนแล้ว|Notifikasi push dimatikan.
+Trình duyệt này không hỗ trợ thông báo đẩy.|This browser doesn't support push notifications.|Ce navigateur ne gère pas les notifications push.|Este navegador no admite notificaciones push.|此浏览器不支持推送通知。|เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน|Browser ini tidak mendukung notifikasi push.
+Trình duyệt đang chặn thông báo.|The browser is blocking notifications.|Le navigateur bloque les notifications.|El navegador bloquea las notificaciones.|浏览器屏蔽了通知。|เบราว์เซอร์บล็อกการแจ้งเตือน|Browser memblokir notifikasi.
+Đã bật thông báo khi app đang mở.|Notifications on while the app is open.|Notifications actives quand l'app est ouverte.|Notificaciones activas con la app abierta.|应用打开时会收到通知。|เปิดการแจ้งเตือนขณะเปิดแอปแล้ว|Notifikasi aktif saat aplikasi terbuka.
+Vị trí đang được cho phép.|Location access is allowed.|La position est autorisée.|La ubicación está permitida.|定位权限已允许。|อนุญาตตำแหน่งแล้ว|Lokasi sudah diizinkan.
+Hãy bật vị trí trong cài đặt trình duyệt.|Turn on location in your browser settings.|Activez la position dans le navigateur.|Activa la ubicación en el navegador.|请在浏览器设置中开启定位。|โปรดเปิดตำแหน่งในการตั้งค่าเบราว์เซอร์|Aktifkan lokasi di pengaturan browser.
+Camera đang được cho phép.|Camera access is allowed.|La caméra est autorisée.|La cámara está permitida.|相机权限已允许。|อนุญาตกล้องแล้ว|Kamera sudah diizinkan.
+Hãy bật camera trong cài đặt trình duyệt.|Turn on the camera in your browser settings.|Activez la caméra dans le navigateur.|Activa la cámara en el navegador.|请在浏览器设置中开启相机。|โปรดเปิดกล้องในการตั้งค่าเบราว์เซอร์|Aktifkan kamera di pengaturan browser.
+Mọi người|Everyone|Tout le monde|Todos|所有人|ทุกคน|Semua orang
+Không ai|No one|Personne|Nadie|任何人都不行|ไม่มีใคร|Tidak seorang pun
+Lượt thích|Likes|J'aime|Me gusta|点赞|การถูกใจ|Suka
+Khi ai đó thích hoặc lưu bài của bạn|When someone likes or saves your post|Quand on aime ou enregistre votre publication|Cuando alguien da me gusta o guarda tu publicación|有人赞或收藏你的帖子时|เมื่อมีคนถูกใจหรือบันทึกโพสต์ของคุณ|Saat seseorang menyukai atau menyimpan postingan Anda
+Bình luận|Comments|Commentaires|Comentarios|评论|ความคิดเห็น|Komentar
+Khi có bình luận hoặc trả lời mới|New comments or replies|Nouveaux commentaires ou réponses|Comentarios o respuestas nuevas|有新评论或回复时|เมื่อมีความคิดเห็นหรือการตอบใหม่|Saat ada komentar atau balasan baru
+Người theo dõi mới|New followers|Nouveaux abonnés|Seguidores nuevos|新粉丝|ผู้ติดตามใหม่|Pengikut baru
+Khi ai đó bắt đầu theo dõi bạn|When someone starts following you|Quand quelqu'un s'abonne|Cuando alguien empieza a seguirte|有人关注你时|เมื่อมีคนเริ่มติดตามคุณ|Saat seseorang mulai mengikuti Anda
+Khi bạn nhận tin nhắn mới|When you get a new message|À chaque nouveau message|Cuando recibes un mensaje|收到新消息时|เมื่อคุณได้รับข้อความใหม่|Saat Anda menerima pesan baru
+Gợi ý món gần bạn|Dish suggestions near you|Suggestions près de vous|Sugerencias cerca de ti|附近美食推荐|แนะนำเมนูใกล้คุณ|Saran hidangan di sekitar
+Tối đa 1 lần mỗi ngày|At most once a day|Une fois par jour maximum|Máximo una vez al día|每天最多 1 次|ไม่เกินวันละครั้ง|Maksimal sekali sehari
+Ngôn ngữ|Language|Langue|Idioma|语言|ภาษา|Bahasa
+Giao diện|Appearance|Apparence|Apariencia|外观|ธีม|Tampilan
+Sáng|Light|Clair|Claro|浅色|สว่าง|Terang
+Tối|Dark|Sombre|Oscuro|深色|มืด|Gelap
+Theo hệ thống|System|Système|Sistema|跟随系统|ตามระบบ|Sistem
+Tự động theo quốc gia|Automatic by country|Auto selon le pays|Automático según el país|根据国家自动选择|อัตโนมัติตามประเทศ|Otomatis sesuai negara
+Ngôn ngữ và giao diện|Language and appearance|Langue et apparence|Idioma y apariencia|语言与外观|ภาษาและธีม|Bahasa dan tampilan
+Chọn ngôn ngữ và giao diện|Choose language and appearance|Choisir la langue et l'apparence|Elige idioma y apariencia|选择语言和外观|เลือกภาษาและธีม|Pilih bahasa dan tampilan
+Đã đăng bài thành công|Post published|Publication mise en ligne|Publicación subida|发布成功|โพสต์สำเร็จแล้ว|Postingan berhasil diunggah
+Bật thông báo đẩy|Enable push notifications|Activer les notifications push|Activar notificaciones push|开启推送通知|เปิดการแจ้งเตือนแบบพุช|Aktifkan notifikasi push
+Bật thông báo đẩy rồi chọn loại thông báo bạn muốn nhận.|Turn on push notifications, then choose which types you want to receive.|Activez les notifications push, puis choisissez les types à recevoir.|Activa las notificaciones push y elige qué tipos quieres recibir.|开启推送通知，然后选择要接收的通知类型。|เปิดการแจ้งเตือนแบบพุช แล้วเลือกประเภทที่ต้องการรับ|Aktifkan notifikasi push, lalu pilih jenis yang ingin kamu terima.
+bài ở quán này|posts at this place|publications dans ce lieu|publicaciones en este lugar|此店的帖子|โพสต์ที่ร้านนี้|postingan di tempat ini
+20 quán trước|Previous 20 places|20 lieux précédents|20 lugares anteriores|上一组20家|20 ร้านก่อนหน้า|20 tempat sebelumnya
+20 quán tiếp theo|Next 20 places|20 lieux suivants|20 lugares siguientes|下一组20家|20 ร้านถัดไป|20 tempat berikutnya
+Chuyển nhóm quán|Switch place group|Changer de groupe de lieux|Cambiar grupo de lugares|切换店铺分组|สลับกลุ่มร้าน|Ganti grup tempat
+Ảnh {n} quá tối hoặc trống. Hãy chụp lại.|Photo {n} is too dark or blank. Please retake it.|La photo {n} est trop sombre ou vide. Reprenez-la.|La foto {n} está muy oscura o vacía. Repítela.|第 {n} 张照片太暗或是空白，请重拍。|รูปที่ {n} มืดเกินไปหรือว่างเปล่า โปรดถ่ายใหม่|Foto {n} terlalu gelap atau kosong. Ambil ulang.
+Ảnh {n} không có món ăn hay đồ uống nên không đăng được.|Photo {n} has no food or drink, so it can't be posted.|La photo {n} ne contient ni plat ni boisson : publication impossible.|La foto {n} no tiene comida ni bebida, no se puede publicar.|第 {n} 张照片里没有食物或饮品，无法发布。|รูปที่ {n} ไม่มีอาหารหรือเครื่องดื่ม จึงโพสต์ไม่ได้|Foto {n} tidak berisi makanan atau minuman, jadi tidak bisa diposting.
+Ảnh {n} chưa nhìn rõ món. Hãy chụp gần và đủ sáng hơn.|The dish in photo {n} isn't clear. Get closer and use more light.|Le plat de la photo {n} n'est pas net. Rapprochez-vous et éclairez mieux.|El plato de la foto {n} no se ve bien. Acércate y usa más luz.|第 {n} 张照片看不清菜品，请靠近并在更亮处拍摄。|รูปที่ {n} มองอาหารไม่ชัด ถ่ายใกล้ขึ้นและให้สว่างกว่านี้|Hidangan di foto {n} kurang jelas. Dekatkan dan tambah cahaya.
+Chưa kiểm tra được ảnh. Hãy thử lại sau.|Couldn't check the photo. Try again later.|Impossible de vérifier la photo. Réessayez plus tard.|No se pudo revisar la foto. Inténtalo más tarde.|暂时无法检查照片，请稍后再试。|ยังตรวจรูปไม่ได้ โปรดลองใหม่ภายหลัง|Foto belum bisa diperiksa. Coba lagi nanti.
+Ảnh không hợp lệ.|Invalid image.|Image non valide.|Imagen no válida.|图片无效。|รูปภาพไม่ถูกต้อง|Gambar tidak valid.
+Ảnh quá lớn.|Image is too large.|Image trop volumineuse.|La imagen es demasiado grande.|图片过大。|รูปภาพใหญ่เกินไป|Gambar terlalu besar.
+Bạn thao tác quá nhanh. Hãy thử lại sau.|Too many attempts. Try again later.|Trop de tentatives. Réessayez plus tard.|Demasiados intentos. Inténtalo más tarde.|操作过于频繁，请稍后再试。|ทำรายการเร็วเกินไป โปรดลองใหม่ภายหลัง|Terlalu banyak percobaan. Coba lagi nanti.
+Chưa gửi được mã. Hãy thử lại.|Couldn't send the code. Try again.|Impossible d'envoyer le code. Réessayez.|No se pudo enviar el código. Reintenta.|验证码发送失败，请重试。|ส่งรหัสไม่ได้ โปรดลองอีกครั้ง|Kode gagal dikirim. Coba lagi.
+Máy chủ chưa cấu hình gửi mã.|The server can't send codes yet.|Le serveur ne peut pas encore envoyer de code.|El servidor aún no puede enviar códigos.|服务器尚未配置验证码发送。|เซิร์ฟเวอร์ยังส่งรหัสไม่ได้|Server belum bisa mengirim kode.
+Mật khẩu cần ít nhất 8 ký tự, gồm chữ và số.|Password needs at least 8 characters with letters and numbers.|Mot de passe : 8 caractères minimum, lettres et chiffres.|La contraseña necesita 8 caracteres con letras y números.|密码至少 8 位，并包含字母和数字。|รหัสผ่านต้องมีอย่างน้อย 8 ตัว มีตัวอักษรและตัวเลข|Kata sandi minimal 8 karakter berisi huruf dan angka.
+Điểm phải từ 1.0 đến 10.0.|Score must be between 1.0 and 10.0.|La note doit être entre 1,0 et 10,0.|La nota debe estar entre 1.0 y 10.0.|评分须在 1.0 到 10.0 之间。|คะแนนต้องอยู่ระหว่าง 1.0 ถึง 10.0|Skor harus antara 1.0 dan 10.0.
+Mỗi bài tối đa 5 ảnh.|Up to 5 photos per post.|5 photos maximum par publication.|Máximo 5 fotos por publicación.|每帖最多 5 张照片。|โพสต์ละไม่เกิน 5 รูป|Maksimal 5 foto per postingan.
+Dữ liệu không hợp lệ.|Invalid data.|Données non valides.|Datos no válidos.|数据无效。|ข้อมูลไม่ถูกต้อง|Data tidak valid.
+Nguồn truy cập không được phép.|This origin isn't allowed.|Origine non autorisée.|Origen no permitido.|访问来源不被允许。|ไม่อนุญาตการเข้าถึงจากแหล่งนี้|Sumber akses tidak diizinkan.
+hiện ở đây vì máy chủ đang ở chế độ thử.|shown here because the server is in test mode.|affiché ici car le serveur est en mode test.|se muestra aquí porque el servidor está en modo de prueba.|服务器处于测试模式，因此显示在此。|แสดงที่นี่เพราะเซิร์ฟเวอร์อยู่ในโหมดทดสอบ|ditampilkan di sini karena server dalam mode uji.
+Đang quay…|Recording…|Enregistrement…|Grabando…|录制中…|กำลังถ่าย…|Merekam…
+Live Photo cần camera xem trực tiếp trong app.|Live Photo needs the in-app live camera.|Live Photo nécessite la caméra intégrée à l'app.|Live Photo necesita la cámara de la app.|实况照片需要应用内实时相机。|Live Photo ต้องใช้กล้องภายในแอป|Live Photo memerlukan kamera langsung di aplikasi.
+Không quay được Live, đã giữ ảnh tĩnh.|Couldn't record Live, kept the still photo.|Live impossible, la photo fixe est conservée.|No se pudo grabar Live, se guardó la foto.|实况录制失败，已保留静态照片。|ถ่าย Live ไม่ได้ เก็บเป็นภาพนิ่งแล้ว|Live gagal direkam, foto diam disimpan.
+Phát Live Photo|Play Live Photo|Lire la Live Photo|Reproducir Live Photo|播放实况照片|เล่น Live Photo|Putar Live Photo
+Đoạn Live của ảnh {n} không thấy món ăn. Hãy chụp lại.|No food found in the Live clip of photo {n}. Please retake it.|Aucun plat dans la séquence Live de la photo {n}. Reprenez-la.|No se ve comida en el Live de la foto {n}. Repítela.|第 {n} 张照片的实况片段里没有食物，请重拍。|คลิป Live ของรูปที่ {n} ไม่มีอาหาร โปรดถ่ายใหม่|Klip Live foto {n} tidak berisi makanan. Ambil ulang.
+Đoạn Live không hợp lệ.|Invalid Live clip.|Séquence Live non valide.|Clip Live no válido.|实况片段无效。|คลิป Live ไม่ถูกต้อง|Klip Live tidak valid.
+Đoạn Live quá lớn.|Live clip is too large.|Séquence Live trop volumineuse.|El clip Live es demasiado grande.|实况片段过大。|คลิป Live ใหญ่เกินไป|Klip Live terlalu besar.
+Máy chủ chưa xử lý được Live Photo. Hãy tắt Live rồi chụp lại.|The server can't process Live Photos yet. Turn Live off and retake.|Le serveur ne gère pas encore les Live Photos. Désactivez Live et reprenez.|El servidor aún no procesa Live Photos. Desactiva Live y repite.|服务器暂时无法处理实况照片，请关闭后重拍。|เซิร์ฟเวอร์ยังประมวลผล Live Photo ไม่ได้ ปิด Live แล้วถ่ายใหม่|Server belum bisa memproses Live Photo. Matikan Live lalu ambil ulang.
+Hãy thêm SnapBite vào Màn hình chính rồi mở từ đó để bật thông báo.|Add SnapBite to your Home Screen and open it from there to turn on notifications.|Ajoutez SnapBite à l'écran d'accueil et ouvrez-le depuis là pour activer les notifications.|Añade SnapBite a la pantalla de inicio y ábrelo desde ahí para activar notificaciones.|请将 SnapBite 添加到主屏幕并从那里打开，以开启通知。|เพิ่ม SnapBite ลงหน้าจอโฮมแล้วเปิดจากตรงนั้นเพื่อเปิดการแจ้งเตือน|Tambahkan SnapBite ke Layar Utama lalu buka dari sana untuk mengaktifkan notifikasi.
+Đã bật thông báo đẩy.|Push notifications on.|Notifications push activées.|Notificaciones push activadas.|已开启推送通知。|เปิดการแจ้งเตือนแล้ว|Notifikasi push aktif.
