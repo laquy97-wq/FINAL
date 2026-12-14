@@ -8,7 +8,7 @@
     var av = U.avatar(p.author);
     return Object.assign(av, {
       av: av.avBg, id: p.id, scoreText: sc.text, color: sc.color, label: sc.label, mouth: sc.mouth, name: p.author.name, when: U.ago(p.createdAt) + (p.sponsored ? SB.t(' · Được tài trợ') : ''),
-      place: place || SB.t('Không ghim địa điểm'), addr: addr, addrDisplay: addr ? 'flex' : 'none', dist: dist, distDisplay: dist ? 'block' : 'none', plusDisplay: !p.mine && !p.author.isFollowing ? 'flex' : 'none', caption: p.caption || '', likes: p.likeCount, comments: p.commentCount,
+      place: place || SB.t('Không ghim địa điểm'), addr: addr, addrDisplay: addr ? 'flex' : 'none', dist: dist, distDisplay: dist ? 'block' : 'none', plusDisplay: !p.mine && !p.author.isFollowing ? 'flex' : 'none', caption: (p.modHidden ? SB.t('Bài này đang bị ẩn chờ xét duyệt.') + ' ' : '') + (p.caption || ''), likes: p.likeCount, comments: p.commentCount,
       liked: p.liked, likeFg: p.liked ? '#FF5A5F' : '#111111', likeFill: p.liked ? '#FF5A5F' : 'none', saveFill: p.saved ? '#FFC83D' : 'none', saveStroke: p.saved ? 'none' : 'currentColor', saved: p.saved, saveFg: p.saved ? '#FFC83D' : '#111111',
       placeHref: place ? 'Place' + U.q({ q: place }) : 'PostDetail?id=' + p.id, mapHref: 'Map?id=' + p.id,
       /* bài không ghim vị trí: nút chỉ đường xám và không bấm được */
@@ -110,7 +110,7 @@
       const edit = (to) => (e) => {
         e.preventDefault();
         this.run(SB.api.getPost(id), (p) => {
-          SB.draft = { editId: p.id, photos: p.photos, cover: 0, score: p.score, caption: p.caption, place: p.place || '', address: p.address || '', area: p.area || '', lat: p.lat, lng: p.lng, locVis: p.locVis, sponsored: p.sponsored };
+          SB.draft = { editId: p.id, photos: p.photos, cover: 0, score: p.score, caption: p.caption, place: p.place || '', address: p.address || '', area: p.area || '', lat: p.lat, lng: p.lng, locVis: p.locVis, sponsored: p.sponsored, locOnly: to === 'PinLocation' };
           go(to);
         });
       };

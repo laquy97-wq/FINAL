@@ -63,3 +63,19 @@ Người chưa đăng nhập thấy trang chào mừng một lần; các lần s
 - Giao diện: Sáng, Tối, Theo hệ thống (tự đổi khi máy đổi). Lựa chọn được nhớ trên máy.
 - Bản dịch nằm ở `src/lang/strings.txt` (mỗi dòng `vi|en|fr|es|zh|th|id`, câu tiếng Việt là khóa). Sửa xong chạy `node build.js`. Thêm chữ mới: dùng `SB.t('câu tiếng Việt')` trong JS hoặc ghi thẳng tiếng Việt trong template rồi thêm dòng dịch.
 - Dữ liệu người dùng (tên, mô tả, bình luận) không dịch.
+
+
+## Đóng gói APK và nút back / vuốt back
+
+Khi chạy trong vỏ APK, cử chỉ vuốt cạnh màn hình và nút back của Android do vỏ xử lý, không phải trang web. Nếu vỏ chỉ gọi `finish()` thì mọi lần back đều thoát app.
+
+- Capacitor và Cordova: SnapBite đã tự nghe `backButton` / `backbutton`, lùi từng trang rồi chỉ thoát khi ở trang gốc.
+- Vỏ WebView tự viết: gọi `SB.nativeBack()` trong `onBackPressed`. Hàm trả `true` nếu app đã lùi một trang, `false` nếu đang ở trang gốc.
+
+```kotlin
+override fun onBackPressed() {
+    webView.evaluateJavascript("window.SB && SB.nativeBack()") { r ->
+        if (r != "true") super.onBackPressed()
+    }
+}
+```

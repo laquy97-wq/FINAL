@@ -24,6 +24,7 @@
         coverLabel: V === d.cover ? SB.t('Ảnh bìa') : SB.t('Đặt làm bìa'), coverBg: V === d.cover ? '#FFC83D' : 'rgba(14,14,14,.82)', coverFg: V === d.cover ? '#111' : '#FFFFFF',
         sponsored: s.sponsored, swBg: s.sponsored ? '#FFC83D' : '#D9D3BE', swJustify: s.sponsored ? 'flex-end' : 'flex-start', toggleSponsor: () => { d.sponsored = !d.sponsored; this.setState({ sponsored: d.sponsored }); },
         submitLabel: editing ? SB.t('Lưu') : SB.t('Đăng'),
+        backPost: (e) => { if (!editing) return; e.preventDefault(); SB.draft = null; SB.router.back(); },
         publish: (e) => {
           e.preventDefault();
           if (s.busy) return;

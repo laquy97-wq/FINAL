@@ -115,6 +115,24 @@
     },
     params: function () { return cur ? cur.params : {}; }
   };
+  /* Back của vỏ APK (cử chỉ vuốt cạnh màn hình, nút back của máy): trả true nếu app đã tự xử lý, false nếu đang ở trang gốc để vỏ thoát app */
+  SB.nativeBack = function () {
+    if (SB.overlay) { var close = SB.overlay; SB.overlay = null; close(); return true; }
+    if (idx > 0) { history.back(); return true; }
+    return false;
+  };
+  var exitApp = function () {
+    var w = window, cap = w.Capacitor && w.Capacitor.Plugins && w.Capacitor.Plugins.App;
+    if (cap && cap.exitApp) return cap.exitApp();
+    if (w.navigator && w.navigator.app && w.navigator.app.exitApp) return w.navigator.app.exitApp();
+  };
+  /* Cordova gửi sự kiện backbutton; Capacitor gửi backButton qua plugin App. Đã nghe sự kiện thì vỏ không tự thoát nữa, nên tự thoát khi ở trang gốc */
+  document.addEventListener('backbutton', function (e) { if (e && e.preventDefault) e.preventDefault(); if (!SB.nativeBack()) exitApp(); }, false);
+  (function hookCapacitor(n) {
+    var cap = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (cap && cap.addListener) return cap.addListener('backButton', function () { if (!SB.nativeBack()) exitApp(); });
+    if (n < 20 && window.Capacitor) setTimeout(function () { hookCapacitor(n + 1); }, 250);
+  })(0);
   var isBack = function (a) {
     return a.hasAttribute('data-back');
   };
@@ -175,6 +193,14 @@
       if (!first || (fresh && (first === 'Login' || first === 'Welcome' || first === 'LanguagePick'))) first = SB.me ? 'Main' : 'MainGuest';
       var welcomed = false; try { welcomed = !!localStorage.getItem('sb-welcomed'); } catch (e) { welcomed = false; }
       if (!SB.me && !welcomed && first === 'MainGuest') first = (function () { try { return localStorage.getItem('sb-langset'); } catch (e) { return '1'; } })() ? 'Welcome' : 'LanguagePick';
+      /* mở thẳng vào một trang sâu (mở lại từ biểu tượng, tải lại trong phiên mới): dựng sẵn các trang phía trước để back không thoát app */
+      var fn = nameOf(first), lead = [];
+      if (fresh && SB.me && fn !== 'Main' && fn !== 'MainGuest' && PUBLIC.indexOf(fn) < 0) {
+        lead = ['Main'];
+        if (['Settings', 'EditProfile', 'Saved'].indexOf(fn) >= 0) lead.push('Me');
+        else if (['Privacy', 'NotifSettings', 'Blocked', 'DeleteAccount', 'CameraOff', 'LocationOff'].indexOf(fn) >= 0) lead.push('Me', 'Settings');
+      }
+      if (lead.length) return apply(lead.concat([first]));
       swap(first);
       show();
     });

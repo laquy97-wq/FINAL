@@ -6,13 +6,22 @@
   var U = SB.util = {
     /* gom các bài cùng một quán (cùng toạ độ ~10 m) thành một nhóm, giữ thứ tự xuất hiện đầu tiên */
     groupPosts: function (posts) {
-      var map = {}, out = [];
-      posts.forEach(function (p) { var k = (+p.lat).toFixed(4) + ',' + (+p.lng).toFixed(4); if (!map[k]) { map[k] = { lat: p.lat, lng: p.lng, posts: [] }; out.push(map[k]); } map[k].posts.push(p); });
+      var out = [], norm = function (t) { return String(t || '').toLowerCase().replace(/\s+/g, ' ').trim(); };
+      posts.forEach(function (p) {
+        var n = norm(p.place), g = out.find(function (x) {
+          var d = U.km(x, p);
+          /* cùng tên thì gom (GPS có thể lệch), khác tên thì luôn là hai quán; chỉ bài không có tên mới gom theo khoảng cách */
+          if (n && x.name) return n === x.name && d < 0.3;
+          return d < 0.03;
+        });
+        if (!g) { g = { lat: p.lat, lng: p.lng, name: n, posts: [] }; out.push(g); }
+        g.posts.push(p);
+      });
       return out;
     },
-    /* một quán: tối đa 3 ô; hơn 3 bài thì ô thứ 3 là "3+" */
+    /* một quán: tối đa 3 ô; từ 3 bài trở lên thì ô thứ 3 là "3+" */
     pinGroup: function (g, selected, pick) {
-      var wrap = document.createElement('div'), ps = g.posts.slice().sort(function (a, b) { return b.score - a.score; }), more = ps.length > 3;
+      var wrap = document.createElement('div'), ps = g.posts.slice().sort(function (a, b) { return b.score - a.score; }), more = ps.length >= 3;
       wrap.className = 'sb-pins';
       (more ? ps.slice(0, 2) : ps).forEach(function (p) {
         var b = document.createElement('button'), sc = U.score(p.score);
