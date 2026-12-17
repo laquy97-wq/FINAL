@@ -2347,12 +2347,16 @@ SB.screens.LanguagePick = class extends SB.Screen {
   SB.screens.Main = Feed;
   SB.screens.MainGuest = Feed;
 
-  /* mở một bài rồi cuộn tiếp: các bài cùng người đăng (từ hồ sơ) hoặc các bài còn lại */
+  /* mở một bài rồi cuộn tiếp: các bài trong cùng danh sách mà người dùng vừa bấm vào
+     (bài đã lưu, bài muốn thử, các bài của một người) hoặc, nếu không rõ, các bài còn lại ở Khám phá */
   SB.screens.PostDetail = class extends Scroller {
     load() {
-      this.run(Promise.all([SB.api.getPost(this.props.id), this.props.u ? SB.api.userPosts(this.props.u) : SB.api.feed('explore')]), ([first, list]) => {
+      const from = this.props.from, u = this.props.u;
+      const src = from === 'saved' ? SB.api.saved() : from === 'want' ? SB.api.saved().then((l) => l.filter((p) => p.want)) : u ? SB.api.userPosts(u) : SB.api.feed('explore');
+      const ordered = !!(from === 'saved' || from === 'want' || u);
+      this.run(Promise.all([SB.api.getPost(this.props.id), src]), ([first, list]) => {
         const at = list.findIndex((p) => p.id === first.id);
-        const rest = this.props.u && at >= 0 ? list.slice(at + 1).concat(list.slice(0, at)) : list.filter((p) => p.id !== first.id);
+        const rest = ordered && at >= 0 ? list.slice(at + 1).concat(list.slice(0, at)) : list.filter((p) => p.id !== first.id);
         this.show([first].concat(rest));
       });
     }
@@ -2966,7 +2970,7 @@ SB.screens.LanguagePick = class extends SB.Screen {
         total: all.length, wantCount: all.filter((p) => p.want).length, emptyDisplay: s.posts && !(s.tab === 2 ? s.pl.length : vis.length) ? 'flex' : 'none',
         places: s.tab === 2, bgPlaces: s.tab === 2 ? '#FFC83D' : '#FFFFFF', placeCount: s.pl.length, showPlaces: () => this.setState({ tab: 2 }),
         placeRows: s.tab === 2 ? s.pl.map((x) => ({ name: x.name, href: placeHref(x.name, x.lat != null ? x : null) })) : [],
-        tiles: vis.map((p) => { const sc = U.score(p.score); return { href: 'PostDetail?id=' + p.id, bg: U.photo(p.photos[0].url), name: title(p), place: U.placeLabel(p) || SB.t('Không ghim'), by: p.author.name, score: sc.text, color: sc.color, aria: title(p) + ', ' + SB.t('{n} điểm', { n: sc.text }),
+        tiles: vis.map((p) => { const sc = U.score(p.score); return { href: 'PostDetail?id=' + p.id + '&from=' + (s.tab === 1 ? 'want' : 'saved'), bg: U.photo(p.photos[0].url), name: title(p), place: U.placeLabel(p) || SB.t('Không ghim'), by: p.author.name, score: sc.text, color: sc.color, aria: title(p) + ', ' + SB.t('{n} điểm', { n: sc.text }),
           wantLabel: p.want ? SB.t('Muốn thử ✓') : SB.t('+ Muốn thử'), toggleWant: (e) => { e.preventDefault(); e.stopPropagation(); this.run(SB.api.toggleWant(p.id), reload); }, remove: () => this.run(SB.api.toggleSave(p.id), reload) }; }),
         all: s.tab === 0, want: s.tab === 1, bgAll: s.tab === 0 ? '#FFC83D' : '#FFFFFF', fgAll: '#111111', bgWant: s.tab === 1 ? '#FFC83D' : '#FFFFFF', fgWant: '#111111',
         showAll: () => this.setState({ tab: 0 }), showWant: () => this.setState({ tab: 1 })

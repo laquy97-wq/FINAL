@@ -79,12 +79,16 @@
   SB.screens.Main = Feed;
   SB.screens.MainGuest = Feed;
 
-  /* mở một bài rồi cuộn tiếp: các bài cùng người đăng (từ hồ sơ) hoặc các bài còn lại */
+  /* mở một bài rồi cuộn tiếp: các bài trong cùng danh sách mà người dùng vừa bấm vào
+     (bài đã lưu, bài muốn thử, các bài của một người) hoặc, nếu không rõ, các bài còn lại ở Khám phá */
   SB.screens.PostDetail = class extends Scroller {
     load() {
-      this.run(Promise.all([SB.api.getPost(this.props.id), this.props.u ? SB.api.userPosts(this.props.u) : SB.api.feed('explore')]), ([first, list]) => {
+      const from = this.props.from, u = this.props.u;
+      const src = from === 'saved' ? SB.api.saved() : from === 'want' ? SB.api.saved().then((l) => l.filter((p) => p.want)) : u ? SB.api.userPosts(u) : SB.api.feed('explore');
+      const ordered = !!(from === 'saved' || from === 'want' || u);
+      this.run(Promise.all([SB.api.getPost(this.props.id), src]), ([first, list]) => {
         const at = list.findIndex((p) => p.id === first.id);
-        const rest = this.props.u && at >= 0 ? list.slice(at + 1).concat(list.slice(0, at)) : list.filter((p) => p.id !== first.id);
+        const rest = ordered && at >= 0 ? list.slice(at + 1).concat(list.slice(0, at)) : list.filter((p) => p.id !== first.id);
         this.show([first].concat(rest));
       });
     }

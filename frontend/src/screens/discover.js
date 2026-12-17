@@ -223,7 +223,7 @@
         total: all.length, wantCount: all.filter((p) => p.want).length, emptyDisplay: s.posts && !(s.tab === 2 ? s.pl.length : vis.length) ? 'flex' : 'none',
         places: s.tab === 2, bgPlaces: s.tab === 2 ? '#FFC83D' : '#FFFFFF', placeCount: s.pl.length, showPlaces: () => this.setState({ tab: 2 }),
         placeRows: s.tab === 2 ? s.pl.map((x) => ({ name: x.name, href: placeHref(x.name, x.lat != null ? x : null) })) : [],
-        tiles: vis.map((p) => { const sc = U.score(p.score); return { href: 'PostDetail?id=' + p.id, bg: U.photo(p.photos[0].url), name: title(p), place: U.placeLabel(p) || SB.t('Không ghim'), by: p.author.name, score: sc.text, color: sc.color, aria: title(p) + ', ' + SB.t('{n} điểm', { n: sc.text }),
+        tiles: vis.map((p) => { const sc = U.score(p.score); return { href: 'PostDetail?id=' + p.id + '&from=' + (s.tab === 1 ? 'want' : 'saved'), bg: U.photo(p.photos[0].url), name: title(p), place: U.placeLabel(p) || SB.t('Không ghim'), by: p.author.name, score: sc.text, color: sc.color, aria: title(p) + ', ' + SB.t('{n} điểm', { n: sc.text }),
           wantLabel: p.want ? SB.t('Muốn thử ✓') : SB.t('+ Muốn thử'), toggleWant: (e) => { e.preventDefault(); e.stopPropagation(); this.run(SB.api.toggleWant(p.id), reload); }, remove: () => this.run(SB.api.toggleSave(p.id), reload) }; }),
         all: s.tab === 0, want: s.tab === 1, bgAll: s.tab === 0 ? '#FFC83D' : '#FFFFFF', fgAll: '#111111', bgWant: s.tab === 1 ? '#FFC83D' : '#FFFFFF', fgWant: '#111111',
         showAll: () => this.setState({ tab: 0 }), showWant: () => this.setState({ tab: 1 })
