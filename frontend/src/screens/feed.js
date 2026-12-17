@@ -7,7 +7,7 @@
     var addr = p.address && p.address !== place ? p.address : '', dist = p.lat != null ? (U.distance(U.km(here, p)) || '') : '';
     var av = U.avatar(p.author);
     return Object.assign(av, {
-      av: av.avBg, id: p.id, scoreText: sc.text, color: sc.color, label: sc.label, mouth: sc.mouth, name: p.author.name, when: U.ago(p.createdAt) + (p.sponsored ? SB.t(' · Được tài trợ') : ''),
+      av: av.avBg, id: p.id, scoreText: sc.text, color: sc.color, label: sc.label, mouth: sc.mouth, name: p.author.name, when: U.ago(p.createdAt) + (p.editedAt ? SB.t(' · đã chỉnh sửa') : '') + (p.sponsored ? SB.t(' · Được tài trợ') : ''),
       place: place || SB.t('Không ghim địa điểm'), addr: addr, addrDisplay: addr ? 'flex' : 'none', dist: dist, distDisplay: dist ? 'block' : 'none', plusDisplay: !p.mine && !p.author.isFollowing ? 'flex' : 'none', caption: (p.modHidden ? SB.t('Bài này đang bị ẩn chờ xét duyệt.') + ' ' : '') + (p.caption || ''), likes: p.likeCount, comments: p.commentCount,
       liked: p.liked, likeFg: p.liked ? '#FF5A5F' : '#111111', likeFill: p.liked ? '#FF5A5F' : 'none', saveFill: p.saved ? '#FFC83D' : 'none', saveStroke: p.saved ? 'none' : 'currentColor', saved: p.saved, saveFg: p.saved ? '#FFC83D' : '#111111',
       placeHref: place ? 'Place' + U.q({ q: place }) : 'PostDetail?id=' + p.id, mapHref: 'Map?id=' + p.id,
@@ -110,11 +110,33 @@
       const edit = (to) => (e) => {
         e.preventDefault();
         this.run(SB.api.getPost(id), (p) => {
-          SB.draft = { editId: p.id, photos: p.photos, cover: 0, score: p.score, caption: p.caption, place: p.place || '', address: p.address || '', area: p.area || '', lat: p.lat, lng: p.lng, locVis: p.locVis, sponsored: p.sponsored, locOnly: to === 'PinLocation' };
+          SB.draft = { editId: p.id, photos: p.photos, cover: 0, score: p.score, caption: p.caption, place: p.place || '', address: p.address || '', area: p.area || '', lat: p.lat, lng: p.lng, locVis: p.locVis, sponsored: p.sponsored };
           go(to);
         });
       };
-      return { edit: edit('Post'), editLocation: edit('PinLocation'), copy: (e) => { e.preventDefault(); ui.copy(ui.postUrl(id)); }, close: (e) => { e.preventDefault(); SB.router.back(); } };
+      return { edit: edit('Post'), history: (e) => { e.preventDefault(); go('EditHistory' + U.q({ type: 'post', id: id })); }, copy: (e) => { e.preventDefault(); ui.copy(ui.postUrl(id)); }, close: (e) => { e.preventDefault(); SB.router.back(); } };
+    }
+  };
+
+  /* Lịch sử chỉnh sửa của bài hoặc bình luận (chỉ chủ nội dung xem được) */
+  SB.screens.EditHistory = class extends S {
+    constructor(p) { super(p); this.state = { list: null }; }
+    load() {
+      const t = this.props.type === 'comment' ? 'commentEdits' : 'postEdits';
+      if (!SB.api[t]) return this.setState({ list: [] });
+      this.run(SB.api[t](this.props.id), (list) => this.setState({ list }));
+    }
+    renderVals() {
+      const L = this.state.list, q = (x) => '“' + x + '”';
+      const rows = (L || []).map((e) => {
+        const c = e.changes || {}, lines = [];
+        if (c.place) lines.push({ label: SB.t('Tên quán'), from: c.place.from ? q(c.place.from) : SB.t('(trống)'), to: c.place.to ? q(c.place.to) : SB.t('(trống)') });
+        if (c.caption) lines.push({ label: SB.t('Mô tả'), from: c.caption.from ? q(c.caption.from) : SB.t('(trống)'), to: c.caption.to ? q(c.caption.to) : SB.t('(trống)') });
+        if (c.text) lines.push({ label: SB.t('Nội dung'), from: q(c.text.from), to: q(c.text.to) });
+        if (c.photos) lines.push({ label: SB.t('Ảnh'), from: SB.t('{n} ảnh', { n: c.photos.before }), to: SB.t('{n} ảnh', { n: c.photos.after }) + ' · ' + SB.t('đã xóa {n} ảnh', { n: c.photos.removed }) });
+        return { when: new Date(e.at).toLocaleString(SB.lang || undefined), lines: lines };
+      });
+      return { rows: rows, emptyDisplay: L && !rows.length ? 'block' : 'none', back: (e) => { e.preventDefault(); SB.router.back(); } };
     }
   };
 
@@ -181,7 +203,7 @@
         close: (e) => { e.preventDefault(); SB.router.back(); },
         sheetDisplay: cur ? 'flex' : 'none', closeSheet: () => { if (s.rep === 2) s.hidden[s.sel] = true; close(); }, selName: cur ? cur.author.name : '', selInitial: a.ini || '', selColor: a.avBg || '#DDD', selText: cur ? cur.text : '',
         menuDisplay: s.confirm || s.rep ? 'none' : 'flex', confirmDisplay: s.confirm ? 'flex' : 'none', reportDisplay: s.rep === 1 ? 'flex' : 'none', doneDisplay: s.rep === 2 ? 'flex' : 'none',
-        ownDisplay: cur && cur.mine ? 'flex' : 'none', otherDisplay: cur && !cur.mine ? 'flex' : 'none',
+        ownDisplay: cur && cur.mine ? 'flex' : 'none', historyDisplay: cur && cur.mine && cur.edited ? 'flex' : 'none', sheetHistory: () => { const id = cur.id; close(); go('EditHistory' + U.q({ type: 'comment', id: id })); }, otherDisplay: cur && !cur.mine ? 'flex' : 'none',
         reasons: radios(L.map((r) => SB.t(r)), s.reason, (i) => this.setState({ reason: i })), chosen: SB.t(L[s.reason]).toLowerCase(), openReport: () => this.setState({ rep: 1, reason: 0 }),
         submitReport: () => this.run(SB.api.report('comment', cur.id, L[s.reason]), () => this.setState({ rep: 2 })),
         sheetReply: () => replyTo(cur), sheetEdit: () => this.setState({ editId: cur.id, reply: null, draft: cur.text, sel: '' }), askDelete: () => this.setState({ confirm: true }),

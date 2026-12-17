@@ -79,3 +79,15 @@ override fun onBackPressed() {
     }
 }
 ```
+
+## Đăng nhập và xác minh tài khoản
+
+- Đăng nhập và đăng ký bằng **email + mật khẩu**, **Facebook** hoặc **Google**. Không còn đăng nhập bằng số điện thoại.
+- **Số điện thoại** được thêm ở bước *Xác minh tài khoản* (hiện sau khi đăng ký, bấm "Để sau" nếu chưa muốn; về sau vào Cài đặt → Xác minh tài khoản).
+- Facebook: điền `facebookAppId` trong `config.js` (hoặc `window.SNAPBITE_CONFIG`). Trong cài đặt ứng dụng Facebook, thêm tên miền của app vào danh sách được phép. Chưa điền thì nút Facebook báo "chưa được cấu hình".
+  - Trong APK Capacitor, cửa sổ đăng nhập của Facebook SDK web có thể không mở ổn định; nên dùng plugin Facebook Login cho Capacitor rồi gọi `SB.api.loginFacebook({ id, name, email, token })` với kết quả nhận được.
+- Google: tạo OAuth Client ID loại Web tại console.cloud.google.com, thêm tên miền của app vào "Authorized JavaScript origins", rồi điền `googleClientId` trong `config.js`. Chưa điền thì nút Google báo "chưa được cấu hình".
+  - Google chặn đăng nhập OAuth trong WebView nhúng (APK). Với APK hãy dùng plugin Google Sign-In cho Capacitor rồi gọi `SB.api.loginGoogle({ id, name, email, token })`.
+  - Máy chủ thật: `POST /auth/google` nhận `accessToken`, máy chủ tự kiểm tra với Google.
+  - Chế độ cục bộ tin thông tin Facebook trả về. Với máy chủ thật, `POST /auth/facebook` nhận `accessToken` và máy chủ phải tự kiểm tra với Facebook.
+- Máy chủ thật cần thêm: `POST /auth/facebook`, `POST /account/phone/request` `{ phone }`, `POST /account/phone/verify` `{ code }`; `GET /me` trả thêm `phone` và `verified`.

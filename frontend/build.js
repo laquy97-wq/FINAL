@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path');
 const src = (p) => path.join(__dirname, 'src', p), read = (p) => fs.readFileSync(src(p), 'utf8');
 const templates = {};
 for (const f of fs.readdirSync(src('templates')).sort()) templates[f.replace('.html', '')] = read('templates/' + f);
-const files = ['config.js', 'core/i18n.js', 'core/theme.js', 'core/util.js', 'core/engine.js', 'core/device.js', 'core/gmaps.js', 'core/osm.js', 'core/phone.js', 'core/crop.js', 'core/live.js', 'core/prefs.js', 'api/local.js', 'api/http.js', 'core/push.js', 'core/app.js',
+const files = ['config.js', 'core/i18n.js', 'core/theme.js', 'core/util.js', 'core/engine.js', 'core/device.js', 'core/gmaps.js', 'core/osm.js', 'core/phone.js', 'core/facebook.js', 'core/google.js', 'core/crop.js', 'core/live.js', 'core/prefs.js', 'api/local.js', 'api/http.js', 'core/push.js', 'core/share.js', 'core/app.js',
   'screens/account.js', 'screens/feed.js', 'screens/create/shared.js', 'screens/create/capture.js', 'screens/create/post.js', 'screens/create/location.js', 'screens/discover.js', 'screens/social.js'];
 /* bản dịch: mỗi dòng "vi|en|fr|es|zh|th|id"; khoảng trắng đầu/cuối của khóa được giữ cho bản dịch */
 const CODES = ['en', 'fr', 'es', 'zh', 'th', 'id'], dict = {};

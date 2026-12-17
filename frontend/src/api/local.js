@@ -4,7 +4,7 @@
  */
 (function () {
   var blank = function () { return { users: [], posts: [], comments: [], messages: [], notifications: [], reports: [], session: null }; };
-  var db = null, idb = null, pending = null, reset = null;
+  var db = null, idb = null, pending = null, reset = null, phoneP = null;
   var code = function () { var a = new Uint32Array(1); crypto.getRandomValues(a); return String(100000 + a[0] % 900000); };
 
   function open() {
@@ -46,6 +46,7 @@
   function pubUser(u) {
     var m = me();
     return { id: u.id, name: u.name, handle: u.handle, bio: u.bio, avatar: u.avatar, cover: u.cover, method: m && m.id === u.id ? u.method : undefined,
+      phone: m && m.id === u.id ? (u.phone || (u.method === 'phone' ? u.ident : '')) : undefined, verified: m && m.id === u.id ? !!(u.verified || u.method === 'phone') : undefined,
       postCount: db.posts.filter(function (p) { return p.authorId === u.id; }).length, followingCount: u.following.length,
       followerCount: db.users.filter(function (x) { return has(x.following, u.id); }).length,
       isMe: !!m && m.id === u.id, isFollowing: !!m && has(m.following, u.id) };
@@ -73,6 +74,18 @@
     return u.settings.msg === 0 || (u.settings.msg === 1 && has(u.following, m.id));
   }
 
+  function social(field, method, f) {
+    var u = db.users.filter(function (x) { return x[field] === f.id; })[0], isNew = false;
+    if (!u && f.email) { u = find('email', f.email); if (u) u[field] = f.id; }
+    if (!u) {
+      isNew = true;
+      u = { id: id(), name: String(f.name || method).trim(), handle: slug(f.name || method), bio: '', avatar: '', cover: '', method: f.email ? 'email' : method, ident: f.email ? norm('email', f.email) : f.id, pass: '', following: [], blocked: [], hidden: [], saved: {},
+        settings: { loc: 0, msg: 0, push: false, notif: [true, true, true, true, false] } };
+      u[field] = f.id; db.users.push(u);
+    }
+    db.session = u.id; save(); return { isNew: isNew };
+  }
+
   var impl = {
     me: function () { return me() ? pubUser(me()) : null; },
     register: function (d) {
@@ -89,9 +102,22 @@
       db.users.push(pending.user); db.session = pending.user.id; pending = null; save();
     },
     resendOtp: function () { if (!pending) fail(SB.t('Phiên đăng ký đã hết. Hãy đăng ký lại.')); pending.code = code(); return { code: pending.code }; },
+    /* Facebook/Google: máy chủ thật sẽ kiểm tra accessToken; chế độ cục bộ tin thông tin trả về từ SDK */
+    loginFacebook: function (f) { return social('fbId', 'facebook', f); },
+    loginGoogle: function (f) { return social('googleId', 'google', f); },
+    requestPhone: function (phone) {
+      var m = need(), p = norm('phone', phone);
+      if (db.users.some(function (u) { return u.id !== m.id && ((u.verified && u.phone === p) || (u.method === 'phone' && norm('phone', u.ident) === p)); })) fail(SB.t('Số điện thoại này đã dùng cho tài khoản khác.'));
+      phoneP = { id: m.id, phone: p, code: code() }; return { code: phoneP.code };
+    },
+    verifyPhone: function (c) {
+      var m = need(); if (!phoneP || phoneP.id !== m.id) fail(SB.t('Phiên xác minh đã hết. Hãy gửi mã lại.'));
+      if (c !== phoneP.code) fail(SB.t('Mã chưa đúng.'));
+      m.phone = phoneP.phone; m.verified = true; phoneP = null; save();
+    },
     login: function (method, ident, password) {
       var u = find(method, ident);
-      return hash(password).then(function (h) { if (!u || u.pass !== h) fail(SB.t('Thông tin đăng nhập chưa đúng.')); db.session = u.id; save(); });
+      return hash(password).then(function (h) { if (!u || !u.pass || u.pass !== h) fail(SB.t('Thông tin đăng nhập chưa đúng.')); db.session = u.id; save(); });
     },
     requestReset: function (method, ident) {
       var u = find(method, ident); if (!u) fail(SB.t('Không tìm thấy tài khoản này.'));

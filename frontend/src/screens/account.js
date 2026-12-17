@@ -8,45 +8,57 @@
     return { ok: a && b && c, okLen: a ? g : n, okMix: b ? g : n, okMatch: c ? g : n };
   };
 
-  /* phần chung: chọn số điện thoại / email */
+  /* phần chung: email + mật khẩu (số điện thoại chỉ được thêm ở bước xác minh tài khoản) */
   class Identity extends S {
-    constructor(p) { super(p); this.state = { cc: SB.phone.current(), method: 'phone', email: '', phone: '', pass: '', pass2: '', name: '', code: '', show: false, agree: false }; }
-    ident() { return this.state.method === 'phone' ? SB.phone.full(this.state.cc, this.state.phone) : this.state.email; }
-    identOk() { return this.state.method === 'phone' ? SB.phone.valid(this.state.cc, this.state.phone) : emailOk(this.state.email); }
+    constructor(p) { super(p); this.state = { email: '', pass: '', pass2: '', name: '', code: '', show: false, agree: false }; }
+    ident() { return this.state.email; }
+    identOk() { return emailOk(this.state.email); }
     base() {
-      const s = this.state, ph = s.method === 'phone';
+      const s = this.state;
+      if (!this.food) { const all = ['burger', 'pizza', 'coffee', 'icecream', 'noodle', 'apple', 'donut', 'fries', 'cherry']; for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; } this.food = all.slice(); const h = all.slice(); for (let i = h.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [h[i], h[j]] = [h[j], h[i]]; } this.hero = h; }
       const set = (k, f) => (e) => this.setState({ [k]: f ? f(e.target.value) : e.target.value });
       return {
-        isPhone: ph, isEmail: !ph, phoneBg: ph ? '#FFC83D' : 'transparent', emailBg: ph ? 'transparent' : '#FFC83D', phoneDisplay: ph ? 'flex' : 'none', emailDisplay: ph ? 'none' : 'flex',
-        setPhone: () => this.setState({ method: 'phone' }), setEmail: () => this.setState({ method: 'email' }),
-        phone: s.phone, email: s.email, pass: s.pass, pass2: s.pass2, name: s.name, code: s.code, pwType: s.show ? 'text' : 'password', pwLabel: s.show ? SB.t('Ẩn') : SB.t('Hiện'), togglePw: () => this.setState({ show: !s.show }),
-        onPhone: set('phone', (v) => v.replace(/[^\d ]/g, '').slice(0, 17)), flag: s.cc.flag, dial: s.cc.dial, pickCountry: () => SB.phone.pick((cc) => this.setState({ cc })), onEmail: set('email', (v) => v.trim()), onPass: set('pass'), onPass2: set('pass2'), onName: set('name'), onCode: set('code', (v) => v.replace(/\D/g, '').slice(0, 6))
+        email: s.email, pass: s.pass, pass2: s.pass2, name: s.name, code: s.code, pwType: s.show ? 'text' : 'password', pwLabel: s.show ? SB.t('Ẩn') : SB.t('Hiện'), eye: s.show ? '#ic-eyeoff' : '#ic-eye', f1: '#ic-' + this.food[0], f2: '#ic-' + this.food[1], f3: '#ic-' + this.food[2], f4: '#ic-' + this.food[3], h1: '#ic-' + this.hero[0], h2: '#ic-' + this.hero[1], h3: '#ic-' + this.hero[2], h4: '#ic-' + this.hero[3], h5: '#ic-' + this.hero[4], togglePw: () => this.setState({ show: !s.show }),
+        onEmail: set('email', (v) => v.trim()), onPass: set('pass'), onPass2: set('pass2'), onName: set('name'), onCode: set('code', (v) => v.replace(/\D/g, '').slice(0, 6))
       };
     }
+    /* Facebook / Google: tài khoản mới thì sang bước xác minh, tài khoản cũ vào thẳng app */
+    social(sdk, api) {
+      return (e) => {
+        e.preventDefault();
+        this.run(sdk.login().then((f) => api(f)).then((r) => SB.refreshMe().then(() => r)), (r) => SB.router.reset([r && r.isNew ? 'VerifyAccount?from=signup' : 'Main']));
+      };
+    }
+    facebook() { return this.social(SB.facebook, (f) => SB.api.loginFacebook(f)); }
+    google() { return this.social(SB.google, (f) => SB.api.loginGoogle(f)); }
   }
 
   SB.screens.Login = class extends Identity {
+    load() { super.load(); SB.facebook.preload(); SB.google.preload(); }
     renderVals() {
+      const s = this.state, ok = emailOk(s.email) && s.pass.length > 0;
       return Object.assign(this.base(), {
-        backDisplay: SB.router.canBack() ? 'flex' : 'none', back: () => SB.router.back(),
+        backDisplay: SB.router.canBack() ? 'flex' : 'none', back: () => SB.router.back(), facebook: this.facebook(), google: this.google(),
+        btnBg: ok ? '#111111' : '#D9D5C6', btnFg: ok ? '#FFFFFF' : '#8A8576',
         submit: (e) => {
           e.preventDefault();
-          if (!this.identOk() || !this.state.pass) return ui.toast(SB.t('Hãy nhập đủ thông tin đăng nhập.'));
-          this.run(SB.api.login(this.state.method, this.ident(), this.state.pass).then(SB.refreshMe), () => SB.router.reset(['Main']));
+          if (!ok) return ui.toast(SB.t('Hãy nhập đủ thông tin đăng nhập.'));
+          this.run(SB.api.login('email', this.ident(), s.pass).then(SB.refreshMe), () => SB.router.reset(['Main']));
         }
       });
     }
   };
 
   SB.screens.Register = class extends Identity {
+    load() { super.load(); SB.facebook.preload(); SB.google.preload(); }
     renderVals() {
       const s = this.state, r = rules(s.pass, s.pass2), ok = s.name.trim().length >= 2 && this.identOk() && r.ok && s.agree;
       return Object.assign(this.base(), r, btn(ok), {
-        agree: s.agree, agreeBg: s.agree ? '#FFC83D' : '#FFFFFF', agreeOp: s.agree ? 1 : 0, toggleAgree: () => this.setState({ agree: !s.agree }),
+        agree: s.agree, agreeBg: s.agree ? '#FFC83D' : '#FFFFFF', agreeOp: s.agree ? 1 : 0, toggleAgree: () => this.setState({ agree: !s.agree }), facebook: this.facebook(), google: this.google(),
         submit: (e) => {
           e.preventDefault(); if (!ok) return;
-          this.run(SB.api.register({ name: s.name.trim(), method: s.method, ident: this.ident(), password: s.pass }), (res) => {
-            if (res && res.needsOtp) { go('Otp'); ui.code(res); } else this.run(SB.refreshMe(), () => SB.router.reset(['Intro']));
+          this.run(SB.api.register({ name: s.name.trim(), method: 'email', ident: this.ident(), password: s.pass }), (res) => {
+            if (res && res.needsOtp) { go('Otp'); ui.code(res); } else this.run(SB.refreshMe(), () => SB.router.reset(['VerifyAccount?from=signup']));
           });
         }
       });
@@ -58,8 +70,37 @@
       const c = this.state.code, ok = c.length === 6;
       return Object.assign(this.base(), btn(ok), {
         notReady: !ok, hint: ok ? SB.t('Đủ 6 số. Bấm Xác nhận để tiếp tục.') : SB.t('Còn {n} số nữa.', { n: 6 - c.length }),
-        submit: (e) => { e.preventDefault(); this.run(SB.api.verifyOtp(c).then(SB.refreshMe), () => SB.router.reset(['Intro'])); },
+        submit: (e) => { e.preventDefault(); this.run(SB.api.verifyOtp(c).then(SB.refreshMe), () => SB.router.reset(['VerifyAccount?from=signup'])); },
         resend: (e) => { e.preventDefault(); this.run(SB.api.resendOtp(), (res) => { ui.toast(SB.t('Đã gửi lại mã.')); ui.code(res); }); }
+      });
+    }
+  };
+
+  /* Xác minh tài khoản: thêm số điện thoại và nhập mã gửi tới số đó */
+  SB.screens.VerifyAccount = class extends S {
+    constructor(p) { super(p); const m = SB.me || {}; this.state = { cc: SB.phone.current(), phone: '', code: '', step: m.verified ? 'done' : 'phone', full: '' }; }
+    finish() { if (this.props.from === 'signup') SB.router.reset(['Intro']); else SB.router.back('Settings'); }
+    renderVals() {
+      const s = this.state, m = SB.me || {}, full = SB.phone.full(s.cc, s.phone), okPhone = SB.phone.valid(s.cc, s.phone), okCode = s.code.length === 6;
+      const on = (st) => (s.step === st ? 'flex' : 'none');
+      const ok = s.step === 'phone' ? okPhone : s.step === 'code' ? okCode : true;
+      const signup = this.props.from === 'signup';
+      return Object.assign(btn(ok), {
+        phoneDisplay: on('phone'), codeDisplay: on('code'), doneDisplay: on('done'), phone: s.phone, code: s.code, flag: s.cc.flag, dial: s.cc.dial, sentTo: s.full ? SB.t('Mã đã gửi tới {n}', { n: s.full }) : '', current: m.phone || '',
+        backDisplay: signup ? 'none' : 'flex', skipDisplay: signup && s.step !== 'done' ? 'flex' : 'none',
+        title: s.step === 'done' ? SB.t('Tài khoản đã được xác minh') : SB.t('Xác minh tài khoản'),
+        sub: s.step === 'phone' ? SB.t('Thêm số điện thoại để bảo vệ tài khoản và lấy lại khi cần. Bạn có thể làm sau.') : s.step === 'code' ? SB.t('Nhập mã gồm 6 số vừa gửi tới số điện thoại của bạn.') : SB.t('Số điện thoại của bạn đã được xác minh.'),
+        mainLabel: s.step === 'phone' ? SB.t('Gửi mã') : s.step === 'code' ? SB.t('Xác minh') : (signup ? SB.t('Tiếp tục') : SB.t('Xong')),
+        pickCountry: () => SB.phone.pick((cc) => this.setState({ cc })), onPhone: (e) => this.setState({ phone: e.target.value.replace(/[^\d ]/g, '').slice(0, 17) }), onCode: (e) => this.setState({ code: e.target.value.replace(/\D/g, '').slice(0, 6) }),
+        skip: (e) => { e.preventDefault(); this.finish(); },
+        change: (e) => { e.preventDefault(); this.setState({ step: 'phone', code: '', phone: '' }); },
+        resend: (e) => { e.preventDefault(); this.run(SB.api.requestPhone(s.full), (res) => { ui.toast(SB.t('Đã gửi lại mã.')); ui.code(res); }); },
+        submit: (e) => {
+          e.preventDefault(); if (!ok) return;
+          if (s.step === 'phone') return this.run(SB.api.requestPhone(full), (res) => { this.setState({ step: 'code', full, code: '' }); ui.code(res); });
+          if (s.step === 'code') return this.run(SB.api.verifyPhone(s.code).then(SB.refreshMe), () => { ui.toast(SB.t('Đã xác minh tài khoản.')); this.setState({ step: 'done' }); });
+          this.finish();
+        }
       });
     }
   };
@@ -67,10 +108,10 @@
   var resetTarget = null;
   SB.screens.ForgotPassword = class extends Identity {
     renderVals() {
-      const ok = this.identOk(), ph = this.state.method === 'phone';
+      const ok = this.identOk();
       return Object.assign(this.base(), btn(ok), {
-        hint: ok ? (ph ? SB.t('Mã sẽ được gửi qua tin nhắn SMS.') : SB.t('Mã sẽ được gửi tới email của bạn.')) : (ph ? SB.t('Nhập số điện thoại gồm 9 đến 10 số.') : SB.t('Nhập địa chỉ email hợp lệ.')),
-        submit: (e) => { e.preventDefault(); resetTarget = [this.state.method, this.ident()]; this.run(SB.api.requestReset(resetTarget[0], resetTarget[1]), (res) => { go('ResetPassword'); ui.code(res); }); }
+        hint: ok ? SB.t('Mã sẽ được gửi tới email của bạn.') : SB.t('Nhập địa chỉ email hợp lệ.'),
+        submit: (e) => { e.preventDefault(); resetTarget = ['email', this.ident()]; this.run(SB.api.requestReset(resetTarget[0], resetTarget[1]), (res) => { go('ResetPassword'); ui.code(res); }); }
       });
     }
   };
@@ -87,7 +128,7 @@
 
   SB.screens.LogoutConfirm = class extends S {
     renderVals() {
-      return { method: SB.me && SB.me.method === 'email' ? 'email' : SB.t('số điện thoại'),
+      return { method: SB.me && SB.me.method === 'facebook' ? 'Facebook' : 'email',
         confirm: (e) => { e.preventDefault(); this.run(SB.api.logout().then(SB.refreshMe), () => { SB.draft = null; SB.router.reset(['Login']); }); } };
     }
   };

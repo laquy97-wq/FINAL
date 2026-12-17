@@ -19,7 +19,13 @@
         dots: P.map((p, i) => ({ aria: SB.t('Đến ảnh {n}', { n: i + 1 }), w: i === V ? '20px' : '7px', bg: i === V ? '#FFC83D' : 'rgba(245,245,245,.6)', open: () => this.scrollTo(i) })),
         onSlide: (e) => { const k = Math.round(e.target.scrollLeft / (e.target.clientWidth || 358)); if (k !== this.state.view && k >= 0 && k < n) this.setState({ view: k }); },
         pos: V + 1, cur: { liveDisplay: cur.live ? 'flex' : 'none', play: (e) => SB.live.play(e.currentTarget.parentNode.parentNode, cur.live), selfDisplay: cur.selfie ? 'flex' : 'none' },
-        remove: () => { if (editing) return ui.toast(SB.t('Không đổi được ảnh của bài đã đăng.')); d.photos = P.filter((_, k) => k !== V); d.cover = 0; this.setState({ view: Math.max(0, V - 1) }); },
+        /* Bài đã đăng: chỉ được xóa bớt ảnh và luôn phải còn ít nhất 1 ảnh. */
+        remove: () => {
+          if (editing && n <= 1) return ui.toast(SB.t('Bài đăng cần giữ lại ít nhất 1 ảnh.'));
+          d.photos = P.filter((_, k) => k !== V); if (!editing) d.cover = 0; this.setState({ view: Math.max(0, V - 1) });
+        },
+        scoreDisplay: editing ? 'none' : 'flex', sponsorDisplay: editing ? 'none' : 'flex', pinDisplay: editing ? 'none' : 'flex',
+        editNoteDisplay: editing ? 'block' : 'none', editNote: SB.t('Sau khi đăng chỉ sửa được tên quán, mô tả và xóa bớt ảnh. Không thêm ảnh hay đổi địa điểm.'),
         setCover: () => { d.cover = V; this.setState({}); }, coverBtnDisplay: !editing && n > 1 ? 'flex' : 'none',
         coverLabel: V === d.cover ? SB.t('Ảnh bìa') : SB.t('Đặt làm bìa'), coverBg: V === d.cover ? '#FFC83D' : 'rgba(14,14,14,.82)', coverFg: V === d.cover ? '#111' : '#FFFFFF',
         sponsored: s.sponsored, swBg: s.sponsored ? '#FFC83D' : '#D9D3BE', swJustify: s.sponsored ? 'flex-end' : 'flex-start', toggleSponsor: () => { d.sponsored = !d.sponsored; this.setState({ sponsored: d.sponsored }); },
@@ -29,7 +35,8 @@
           e.preventDefault();
           if (s.busy) return;
           if (!d.photos.length) return ui.toast(SB.t('Hãy chụp ít nhất 1 ảnh.'));
-          const body = { score: d.score, caption: d.caption.trim(), place: d.place.trim(), address: d.address, area: d.area.trim(), lat: d.lat, lng: d.lng, locVis: d.locVis || 0, sponsored: d.sponsored };
+          const body = editing ? { caption: d.caption.trim(), place: d.place.trim(), photos: d.photos }
+            : { score: d.score, caption: d.caption.trim(), place: d.place.trim(), address: d.address, area: d.area.trim(), lat: d.lat, lng: d.lng, locVis: d.locVis || 0, sponsored: d.sponsored };
           if (!editing) body.photos = [d.photos[d.cover]].concat(d.photos.filter((_, i) => i !== d.cover)).filter(Boolean);
           this.state.busy = true;
           (editing ? SB.api.updatePost(d.editId, body) : SB.api.createPost(body))

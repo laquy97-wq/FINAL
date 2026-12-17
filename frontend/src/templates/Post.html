@@ -38,7 +38,8 @@
 </div>
 
 </div>
-<div style="display:flex;flex-direction:column;gap:8px;flex:none">
+<div style="display:{{ editNoteDisplay }};flex:none;font-size:13px;line-height:18px;color:#6B6B6B;background:#FFFFFF;border-radius:16px;padding:10px 14px">{{ editNote }}</div>
+<div style="display:{{ scoreDisplay }};flex-direction:column;gap:8px;flex:none">
 <span style="font-size: 14px; color: #6B6B6B; text-align: start">Hương vị thế nào <span style="color:#FF5A5F">*</span></span>
 <div style="display:flex;align-items:center;justify-content:center;gap:14px;background:#FFFFFF;border-radius:24px;padding:10px 18px;box-shadow:0 2px 10px rgba(17,17,17,.06)">
 <span style="width:52px;height:52px;border-radius:26px;background:{{ color }};color:#111;display:flex;align-items:center;justify-content:center;flex:none"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="9" cy="9.5" r="1" fill="currentColor"></circle><circle cx="15" cy="9.5" r="1" fill="currentColor"></circle><path d="{{ mouth }}"></path></svg></span>
@@ -51,14 +52,14 @@
 <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px"><span style="color: rgb(107, 107, 107)">Địa điểm</span><span style="color: rgb(107, 107, 107)"><br></span></div>
 <div style="display:flex;align-items:center;gap:10px;background:#FFFFFF;border-radius:26px;height:52px;padding:0 6px 0 18px;border:1.5px solid rgba(255,200,61,.55);box-sizing:border-box;box-shadow:0 2px 10px rgba(17,17,17,.06)">
 <input type="text" aria-label="Địa điểm" value="{{ place }}" onInput="{{ onPlace }}" placeholder="Tên quán hoặc địa chỉ" style="flex:1;min-width:0;border:0;background:none;color:#111111;font-size:16px;outline:none">
-<a href="PinLocation" style="height:40px;padding:0 16px;border-radius:20px;background:#FFC83D;color:#111;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Ghim vị trí</a>
+<a href="PinLocation" style="height:40px;padding:0 16px;border-radius:20px;background:#FFC83D;color:#111;display:{{ pinDisplay }};align-items:center;gap:6px;font-size:14px;font-weight:700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Ghim vị trí</a>
 </div>
 </div>
 <div style="display:flex;flex-direction:column;gap:8px;flex:none">
 <label for="desc" style="font-size:14px;color:#6B6B6B">Mô tả</label>
 <textarea id="desc" value="{{ caption }}" onInput="{{ onCaption }}" maxlength="500" placeholder="Vài chữ về món vừa ăn" style="height:72px;resize:none;border:0;border-radius:20px;background:#FFFFFF;color:#111111;padding:14px 18px;font-size:16px;line-height:22px;outline:none;box-shadow:0 2px 10px rgba(17,17,17,.06)"></textarea>
 </div>
-<div style="display:flex;align-items:center;gap:12px;flex:none">
+<div style="display:{{ sponsorDisplay }};align-items:center;gap:12px;flex:none">
 <span style="flex:1;font-size:15px;font-weight:600">Quán mời hoặc tài trợ</span>
 <button role="switch" aria-checked="{{ sponsored }}" aria-label="Quán mời hoặc tài trợ" onClick="{{ toggleSponsor }}" style="border:0;width:52px;height:32px;border-radius:16px;background:{{ swBg }};padding:3px;display:flex;justify-content:{{ swJustify }}"><span style="width:26px;height:26px;border-radius:13px;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25)"></span></button>
 </div>

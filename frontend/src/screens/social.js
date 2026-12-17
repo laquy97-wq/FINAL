@@ -134,16 +134,23 @@
   };
 
   SB.screens.Share = class extends S {
-    constructor(p) { super(p); this.state = { list: null, sel: [], copied: false }; }
-    load() { this.run(SB.api.following(SB.me.id), (list) => this.setState({ list })); }
+    constructor(p) { super(p); this.state = { list: null, sel: [], copied: false }; this.post = null; this.blob = null; }
+    load() {
+      this.run(Promise.all([SB.api.following(SB.me.id), SB.api.getPost(this.props.id)]), (r) => {
+        this.post = r[1]; this.setState({ list: r[0] });
+        /* dựng sẵn ảnh thẻ để nút chia sẻ mở menu của máy ngay khi chạm */
+        SB.share.card(this.post).then((b) => { this.blob = b; }, () => {});
+      });
+    }
     renderVals() {
-      const s = this.state, n = s.sel.length, url = ui.postUrl(this.props.id);
+      const s = this.state, n = s.sel.length, url = SB.share.url(this.props.id);
       return {
         people: (s.list || []).map((u) => { const a = U.avatar(u), on = s.sel.indexOf(u.id) >= 0; return { initial: a.ini, name: u.name, color: a.avBg, on, ring: on ? '0 0 0 3px #FFC83D' : 'none', check: on ? 'flex' : 'none', toggle: () => this.setState({ sel: on ? s.sel.filter((x) => x !== u.id) : s.sel.concat([u.id]) }) }; }),
         emptyDisplay: s.list && !s.list.length ? 'block' : 'none', copy: () => { ui.copy(url); this.setState({ copied: true }); }, copyLabel: s.copied ? SB.t('Đã sao chép liên kết') : SB.t('Sao chép liên kết'),
         sendLabel: n ? SB.t('Gửi cho {n} người', { n: n }) : SB.t('Chọn người để gửi'), sendBg: n ? '#FFC83D' : '#F3F0E4', sendFg: n ? '#111' : '#A8A395', sendPe: n ? 'auto' : 'none',
         send: (e) => { e.preventDefault(); this.run(Promise.all(s.sel.map((id) => SB.api.sendMessage(id, { postId: this.props.id }))), () => { ui.toast(SB.t('Đã gửi')); SB.router.back(); }); },
-        external: (e) => { e.preventDefault(); if (navigator.share) navigator.share({ title: 'SnapBite', url }).catch(() => {}); else ui.copy(url); },
+        external: (e) => { e.preventDefault(); if (this.post) SB.share.send(this.post, this.blob); else ui.copy(url); },
+        saveImg: (e) => { e.preventDefault(); if (this.post) SB.share.save(this.post, this.blob); },
         close: (e) => { e.preventDefault(); SB.router.back(); }
       };
     }
@@ -177,7 +184,8 @@
     renderVals() {
       const SH = { granted: [SB.t('Cho phép'), '#1F9D55'], denied: [SB.t('Đã chặn'), '#D6342C'], prompt: [SB.t('Chưa hỏi'), '#6B6B6B'] };
       const l = SH[this.state.loc] || SH.prompt, c = SH[this.state.cam] || SH.prompt;
-      return { locState: l[0], locColor: l[1], camState: c[0], camColor: c[1],
+      const vf = SB.me && SB.me.verified;
+      return { verifyText: vf ? SB.t('Đã xác minh') : SB.t('Chưa xác minh'), verifyColor: vf ? '#1F9D55' : '#C58F00', locState: l[0], locColor: l[1], camState: c[0], camColor: c[1],
         askLocation: (e) => { e.preventDefault(); SB.geo.get().then(() => { this.setState({ loc: 'granted' }); ui.toast(SB.t('Vị trí đang được cho phép.')); }).catch((err) => { if (err && err.code === 1) { SB.perm.mark('loc', 'denied'); this.setState({ loc: 'denied' }); } ui.toast(SB.t('Hãy bật vị trí trong cài đặt trình duyệt.')); }); },
         askCamera: (e) => { e.preventDefault(); if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return ui.toast(SB.t('Hãy bật camera trong cài đặt trình duyệt.')); navigator.mediaDevices.getUserMedia({ video: true }).then((m) => { m.getTracks().forEach((t) => t.stop()); SB.perm.mark('cam', 'granted'); this.setState({ cam: 'granted' }); ui.toast(SB.t('Camera đang được cho phép.')); }).catch(() => { SB.perm.mark('cam', 'denied'); this.setState({ cam: 'denied' }); ui.toast(SB.t('Hãy bật camera trong cài đặt trình duyệt.')); }); } };
     }

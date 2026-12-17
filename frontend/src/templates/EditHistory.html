@@ -1,0 +1,21 @@
+<div style="width:100%;height:100%;box-sizing:border-box;background:linear-gradient(180deg,#FFF8E4 0%,#FFFCF3 40%,#FFFFFF 80%);color:#111111;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 24px;gap:14px;overflow-x:hidden;overflow-y:auto">
+<div style="display:flex;align-items:center;gap:12px;height:44px;flex:none">
+<a onClick="{{ back }}" href="Me" aria-label="Quay lại" style="width:44px;height:44px;border-radius:22px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(17,17,17,.06)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<h1 style="margin:0;flex:1;font-size:20px;font-weight:600">Lịch sử chỉnh sửa</h1>
+</div>
+<p style="display:{{ emptyDisplay }};margin:0;padding:24px 8px;text-align:center;font-size:15px;line-height:22px;color:#6B6B6B">Chưa có chỉnh sửa nào.</p>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+<div style="background:#FFFFFF;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 10px rgba(17,17,17,.06)">
+<span style="font-size:13px;color:#6B6B6B">{{ r.when }}</span>
+<sc-for list="{{ r.lines }}" as="l" hint-placeholder-count="2">
+<div style="display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:22px">
+<b style="font-weight:600">{{ l.label }}</b>
+<span style="color:#6B6B6B;text-decoration:line-through;word-break:break-word">{{ l.from }}</span>
+<span style="word-break:break-word">{{ l.to }}</span>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
