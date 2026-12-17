@@ -42,11 +42,11 @@
 <div style="display:{{ scoreDisplay }};flex-direction:column;gap:8px;flex:none">
 <span style="font-size: 14px; color: #6B6B6B; text-align: start">Hương vị thế nào <span style="color:#FF5A5F">*</span></span>
 <div style="display:flex;align-items:center;justify-content:center;gap:14px;background:#FFFFFF;border-radius:24px;padding:10px 18px;box-shadow:0 2px 10px rgba(17,17,17,.06)">
-<span style="width:52px;height:52px;border-radius:26px;background:{{ color }};color:#111;display:flex;align-items:center;justify-content:center;flex:none"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="9" cy="9.5" r="1" fill="currentColor"></circle><circle cx="15" cy="9.5" r="1" fill="currentColor"></circle><path d="{{ mouth }}"></path></svg></span>
-<span style="font-size:40px;font-weight:700;line-height:44px;color:{{ color }};font-variant-numeric:tabular-nums">{{ scoreText }}</span>
-<span style="font-size:17px;font-weight:600">{{ label }}</span>
+<span id="pv-face" style="width:52px;height:52px;border-radius:26px;background:{{ color }};color:#111;display:flex;align-items:center;justify-content:center;flex:none"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><g id="pv-eyes" style="opacity:{{ eyeDot }}"><circle cx="9" cy="9.5" r="1" fill="currentColor"></circle><circle cx="15" cy="9.5" r="1" fill="currentColor"></circle></g><g id="pv-arcs" style="opacity:{{ joyK }}"><path d="M7 10.5q2-3 4 0M13 10.5q2-3 4 0"></path></g><path id="pv-mouth" d="{{ mouthD }}" fill="currentColor" fill-opacity="{{ mouthFill }}"></path><path id="pv-tongue" d="M10.2 15v2.6a1.8 1.8 0 003.6 0V15z" fill="#FF4D5E" stroke-width="1.6" style="opacity:{{ joyK }};transform-origin:12px 15px;transform:rotate(-45deg) scaleY({{ joyK }})"></path></svg></span>
+<span id="pv-num" style="font-size:40px;font-weight:700;line-height:44px;color:{{ color }};font-variant-numeric:tabular-nums">{{ scoreText }}</span>
+<span id="pv-label" style="font-size:17px;font-weight:600">{{ label }}</span>
 </div>
-<input type="range" min="1" max="10" step="0.1" value="{{ score }}" onChange="{{ onScore }}" aria-label="Điểm từ 1.0 đến 10.0" style="width:100%;accent-color:{{ color }};height:24px;margin:0">
+<input id="pv-range" type="range" min="1" max="10" step="0.1" value="{{ score }}" onInput="{{ onScore }}" aria-label="Điểm từ 1.0 đến 10.0" style="width:100%;accent-color:{{ color }};height:24px;margin:0">
 </div>
 <div style="display:flex;flex-direction:column;gap:8px;flex:none">
 <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px"><span style="color: rgb(107, 107, 107)">Địa điểm</span><span style="color: rgb(107, 107, 107)"><br></span></div>

@@ -9,10 +9,34 @@
       if (draft().locVis === null) this.run(SB.api.getSettings(), (s) => { if (draft().locVis === null) draft().locVis = s.loc; });
     }
     scrollTo(i) { const el = document.getElementById('pv-scroller'); if (el) el.scrollTo({ left: i * el.clientWidth, behavior: 'smooth' }); this.setState({ view: i }); }
+    glide(to) {
+      /* chuyển mượt: nội suy điểm hiển thị về giá trị mới bằng rAF, cập nhật DOM trực tiếp (không dựng lại màn hình để thanh trượt không bị giật) */
+      if (this.shown == null) this.shown = to;
+      this.target = to;
+      if (this.raf) return;
+      const step = () => {
+        const diff = this.target - this.shown;
+        this.shown = Math.abs(diff) < 0.01 ? this.target : this.shown + diff * 0.28;
+        const m = U.scoreMix(this.shown), sc = U.score(this.target), $ = (id) => document.getElementById(id);
+        const face = $('pv-face'), mo = $('pv-mouth'), num = $('pv-num'), lab = $('pv-label'), rg = $('pv-range');
+        if (face) face.style.background = m.color;
+        const ey = $('pv-eyes'), ar = $('pv-arcs'), tg = $('pv-tongue');
+        if (ey) ey.style.opacity = 1 - m.joy;
+        if (ar) ar.style.opacity = m.joy;
+        if (tg) { tg.style.opacity = m.joy; tg.style.transform = 'rotate(-45deg) scaleY(' + m.joy + ')'; }
+        if (mo) { mo.setAttribute('d', m.mouth); mo.setAttribute('fill-opacity', m.fill); }
+        if (num) { num.style.color = m.color; num.textContent = this.shown.toFixed(1); }
+        if (lab) lab.textContent = sc.label;
+        if (rg) rg.style.accentColor = m.color;
+        this.raf = this.shown === this.target ? 0 : requestAnimationFrame(step);
+      };
+      this.raf = requestAnimationFrame(step);
+    }
     renderVals() {
       const d = draft(), s = this.state, sc = U.score(s.score), P = d.photos, n = P.length, V = Math.min(s.view, Math.max(n - 1, 0)), cur = P[V] || {}, editing = !!d.editId;
       return {
-        score: s.score, scoreText: sc.text, color: sc.color, label: sc.label, mouth: sc.mouth, onScore: (e) => { d.score = parseFloat(e.target.value); this.setState({ score: d.score }); },
+        score: s.score, scoreText: sc.text, color: U.scoreMix(s.score).color, label: sc.label, mouth: sc.mouth, mouthD: U.scoreMix(s.score).mouth, mouthFill: U.scoreMix(s.score).fill, joyK: U.scoreMix(s.score).joy, eyeDot: 1 - U.scoreMix(s.score).joy,
+        onScore: (e) => { if (this.shown == null) this.shown = this.state.score; d.score = parseFloat(e.target.value); this.state.score = d.score; this.glide(d.score); },
         place: d.place, onPlace: (e) => { d.place = e.target.value; }, caption: d.caption, onCaption: (e) => { d.caption = e.target.value; },
         count: n, addDisplay: !editing && n < SB.config.maxPhotos ? 'flex' : 'none', hasDisplay: n ? 'flex' : 'none', emptyDisplay: n ? 'none' : 'flex',
         slides: P.map((p, i) => ({ bg: U.photo(p.url), aria: SB.t('Ảnh {n}', { n: i + 1 }) })),

@@ -37,6 +37,15 @@
       }
       return wrap;
     },
+    /* biểu cảm liên tục theo điểm (1–10): màu nội suy giữa 5 mốc, miệng cong dần từ buồn sang cười */
+    scoreMix: function (s) {
+      s = Math.max(1, Math.min(10, s));
+      var x = Math.max(0, Math.min(3.999, (s - 1) / 2)), i = Math.floor(x), f = x - i, hex = function (c, k) { return parseInt(c.substr(1 + k * 2, 2), 16); };
+      var a = SCORE_COLORS[i], b = SCORE_COLORS[i + 1], col = '#';
+      for (var k = 0; k < 3; k++) { var v = Math.round(hex(a, k) + (hex(b, k) - hex(a, k)) * f); col += (v < 16 ? '0' : '') + v.toString(16); }
+      var t = (s - 1) / 9, ye = 16 - 2 * t, yc = 12 + 6 * t;
+      return { color: col, mouth: 'M8 ' + ye.toFixed(2) + 'Q12 ' + yc.toFixed(2) + ' 16 ' + ye.toFixed(2) + 'Z', fill: Math.max(0, Math.min(1, (s - 7.8) / 1.7)), joy: Math.max(0, Math.min(1, (s - 8.8) / 0.4)) };
+    },
     score: function (s) { var b = s < 2 ? 0 : s < 4 ? 1 : s < 6 ? 2 : s < 8 ? 3 : 4; return { text: Number(s).toFixed(1), color: SCORE_COLORS[b], label: LABELS[b], mouth: MOUTHS[b] }; },
     ago: function (t) {
       var m = Math.floor((Date.now() - t) / 60000);
