@@ -3,15 +3,32 @@
   var stream = null, toastT, pos = null;
   /* Trạng thái quyền: nhớ kết quả lần gần nhất để máy không hỗ trợ permissions.query (iPhone) vẫn hiện đúng */
   SB.perm = {
+    /* trạng thái quyền Android qua plugin Camera / Geolocation; null nếu không có plugin */
+    askNative: function (key) {
+      var P = (window.Capacitor && window.Capacitor.Plugins) || {}, ok = function (v) { return v === 'granted' ? 'granted' : v === 'denied' ? 'denied' : 'prompt'; };
+      if (key === 'cam' && P.Camera && P.Camera.checkPermissions) return P.Camera.checkPermissions().then(function (r) { return ok(r.camera); });
+      if (key === 'loc' && P.Geolocation && P.Geolocation.checkPermissions) return P.Geolocation.checkPermissions().then(function (r) { return r.location === 'granted' || r.coarseLocation === 'granted' ? 'granted' : ok(r.location); });
+      return null;
+    },
+    native: function () { return !!(window.Capacitor && (!window.Capacitor.isNativePlatform || window.Capacitor.isNativePlatform())) || /; wv\)/.test(navigator.userAgent); },
     mark: function (key, st) { try { localStorage.setItem('sb-perm-' + key, st); } catch (e) {} },
     mem: function (key) { try { return localStorage.getItem('sb-perm-' + key) || 'prompt'; } catch (e) { return 'prompt'; } },
     /* cb(state) được gọi ngay khi đọc xong và mỗi khi quyền đổi; trả về hàm hủy */
     watch: function (name, key, cb) {
       var off = false, st = null, run = function () {
+        /* APK: hỏi thẳng Android qua plugin Capacitor (WebView không báo đúng quyền). Thiếu plugin thì dùng cách dưới. */
+        var nat = SB.perm.askNative(key);
+        if (nat) return nat.then(function (v) { SB.perm.mark(key, v); if (!off) cb(v); }, function () { if (!off) fallback(); });
+        fallback();
+      }, fallback = function () {
         if (!navigator.permissions || !navigator.permissions.query) return cb(SB.perm.mem(key));
         navigator.permissions.query({ name: name }).then(function (r) {
           if (off) return; st = r;
-          var apply = function () { SB.perm.mark(key, r.state); if (!off) cb(r.state); };
+          var apply = function () {
+            /* WebView của app (APK) luôn trả 'prompt' dù Android đã cấp quyền: giữ trạng thái "đã cho phép" đã ghi nhớ, chỉ đổi khi máy báo bị chặn */
+            var st = r.state === 'prompt' && SB.perm.native() && SB.perm.mem(key) === 'granted' ? 'granted' : r.state;
+            SB.perm.mark(key, st); if (!off) cb(st);
+          };
           r.onchange = apply; apply();
         }, function () { if (!off) cb(SB.perm.mem(key)); });
       };

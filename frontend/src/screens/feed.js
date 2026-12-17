@@ -31,7 +31,7 @@
     return Object.assign(view(p), {
       commentsHref: SB.me ? 'Comments?id=' + p.id : 'LoginRequired', shareHref: SB.me ? 'Share?id=' + p.id : 'LoginRequired', menuHref: SB.me ? view(p).menuHref : 'LoginRequired',
       toggleLike: act(function () { return SB.api.toggleLike(p.id); }), toggleSave: act(function () { return SB.api.toggleSave(p.id); }), toggleFollow: act(function () { return SB.api.toggleFollow(p.author.id); }),
-      slides: p.photos.map(function (ph, i) { return { bg: U.photo(ph.url), aria: SB.t('Ảnh {n} trên {total}', { n: i + 1, total: n }), liveDisplay: ph.live ? 'flex' : 'none', play: function (e) { e.preventDefault(); e.stopPropagation(); SB.live.play(e.currentTarget.parentNode, ph.live); } }; }),
+      slides: p.photos.map(function (ph, i) { return { bg: U.photo(ph.url), aria: SB.t('Ảnh {n} trên {total}', { n: i + 1, total: n }), liveDisplay: ph.live ? 'flex' : 'none', live: ph.live || '', /* máy chủ đã lật sẵn đoạn selfie; chế độ cục bộ giữ nguyên đoạn quay thô nên lật khi phát */ mirror: ph.live && ph.selfie && !SB.config.apiBaseUrl ? 'scaleX(-1)' : 'none', play: function (e) { e.preventDefault(); e.stopPropagation(); SB.live.replay(e.currentTarget.parentNode); } }; }),
       multi: n > 1 ? 'flex' : 'none', pos: (k + 1) + '/' + n, prevDisplay: k > 0 ? '' : 'none', nextDisplay: k < n - 1 ? '' : 'none', prev: jump(-1), next: jump(1),
       dots: p.photos.map(function (_, i) { return { w: i === k ? '18px' : '7px', bg: i === k ? '#FFC83D' : 'rgba(255,255,255,.7)' }; }),
       onSlide: function (e) { var el = e.target, now = Math.round(el.scrollLeft / (el.clientWidth || 1)); if (now !== (screen.state.photo[p.id] || 0)) { screen.state.photo[p.id] = now; screen.setState({}); } }

@@ -42,7 +42,7 @@
         slides: P.map((p, i) => ({ bg: U.photo(p.url), aria: SB.t('Ảnh {n}', { n: i + 1 }) })),
         dots: P.map((p, i) => ({ aria: SB.t('Đến ảnh {n}', { n: i + 1 }), w: i === V ? '20px' : '7px', bg: i === V ? '#FFC83D' : 'rgba(245,245,245,.6)', open: () => this.scrollTo(i) })),
         onSlide: (e) => { const k = Math.round(e.target.scrollLeft / (e.target.clientWidth || 358)); if (k !== this.state.view && k >= 0 && k < n) this.setState({ view: k }); },
-        pos: V + 1, cur: { liveDisplay: cur.live ? 'flex' : 'none', play: (e) => SB.live.play(e.currentTarget.parentNode.parentNode, cur.live), selfDisplay: cur.selfie ? 'flex' : 'none' },
+        pos: V + 1, cur: { liveDisplay: cur.live ? 'flex' : 'none', play: (e) => SB.live.play(e.currentTarget.parentNode.parentNode, cur.live, cur.selfie), selfDisplay: cur.selfie ? 'flex' : 'none' },
         /* Bài đã đăng: chỉ được xóa bớt ảnh và luôn phải còn ít nhất 1 ảnh. */
         remove: () => {
           if (editing && n <= 1) return ui.toast(SB.t('Bài đăng cần giữ lại ít nhất 1 ảnh.'));

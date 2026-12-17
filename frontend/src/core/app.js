@@ -195,10 +195,12 @@
       if (!SB.me && !welcomed && first === 'MainGuest') first = (function () { try { return localStorage.getItem('sb-langset'); } catch (e) { return '1'; } })() ? 'Welcome' : 'LanguagePick';
       /* mở thẳng vào một trang sâu (mở lại từ biểu tượng, tải lại trong phiên mới): dựng sẵn các trang phía trước để back không thoát app */
       var fn = nameOf(first), lead = [];
-      if (fresh && SB.me && fn !== 'Main' && fn !== 'MainGuest' && PUBLIC.indexOf(fn) < 0) {
+      /* Trợ giúp vừa là trang công khai vừa nằm trong Cài đặt: đã đăng nhập thì dựng đủ đường quay lại */
+      if (fresh && SB.me && fn !== 'Main' && fn !== 'MainGuest' && (PUBLIC.indexOf(fn) < 0 || fn === 'Help')) {
         lead = ['Main'];
-        if (['Settings', 'EditProfile', 'Saved'].indexOf(fn) >= 0) lead.push('Me');
-        else if (['Privacy', 'NotifSettings', 'Blocked', 'DeleteAccount', 'CameraOff', 'LocationOff'].indexOf(fn) >= 0) lead.push('Me', 'Settings');
+        if (['Settings', 'EditProfile', 'Saved', 'EditHistory'].indexOf(fn) >= 0) lead.push('Me');
+        else if (['Privacy', 'NotifSettings', 'Blocked', 'DeleteAccount', 'CameraOff', 'LocationOff', 'Help', 'LogoutConfirm'].indexOf(fn) >= 0
+          || (fn === 'VerifyAccount' && first.indexOf('from=signup') < 0)) lead.push('Me', 'Settings');
       }
       if (lead.length) return apply(lead.concat([first]));
       swap(first);
